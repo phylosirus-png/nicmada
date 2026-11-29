@@ -31,7 +31,7 @@
     n = n.split(/\s+/)[0];
     return n.charAt(0).toUpperCase() + n.slice(1, 18);
   }
-  function esc(x) { var d = document.createElement("div"); d.textContent = x; return d.innerHTML; }
+  function esc(x) { return String(x == null ? "" : x).replace(/[&<>"']/g, function (c) { return ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[c]; }); }
 
   var css = ".nic-user{position:relative}" +
     ".nic-user>button{font:inherit;font-family:var(--brand,inherit);font-weight:700;font-size:14.5px;color:var(--blue,#0f2a78);background:#fff;border:1.5px solid var(--gold,#e8b02a);padding:6px 12px 6px 6px;border-radius:999px;display:flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap}" +
@@ -88,7 +88,7 @@
     if (client) return cb(client);
     function go() { client = window.supabase.createClient(URL, ANON, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false } }); cb(client); }
     if (window.supabase) return go();
-    var sc = document.createElement("script"); sc.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"; sc.onload = go; document.head.appendChild(sc);
+    var sc = document.createElement("script"); sc.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"; sc.integrity = "sha384-A97u3Qnt9GZHURO9YJZRe7VQgGUeFzcv6I1oIGnUTxQrCxnpQMwR0/G8F2zt9abZ"; sc.crossOrigin = "anonymous"; sc.onload = go; document.head.appendChild(sc);
   }
   function deconnexion() {
     charger(function (c) {

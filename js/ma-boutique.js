@@ -259,6 +259,7 @@
     if (m.includes("infos_manquantes")) return t("sh_need_fields");
     if (m.includes("infos_legales_verrouillees")) return t("sh_locked");
     if (m.includes("limite_produits")) return t("pr_limit");
+    if (m.includes("sans_balise")) return t("e_tags");
     if (m.includes("exceeded") || m.includes("too large") || m.includes("Payload")) return t("sh_file_big");
     if (m.includes("mime") || m.includes("not supported")) return t("sh_file_type");
     return m && !/^[a-z_]+$/.test(m) ? (typeof errText === "function" ? errText(e) : m) : t("e_generic");

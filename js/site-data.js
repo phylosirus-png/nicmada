@@ -11,7 +11,7 @@
     var c = new AbortController(); setTimeout(function () { c.abort(); }, 8000);
     return fetch(API + path, { headers: H, signal: c.signal }).then(function (r) { if (!r.ok) throw r.status; return r.json(); });
   }
-  function e(t) { var d = document.createElement("div"); d.textContent = t == null ? "" : String(t); return d.innerHTML; }
+  function e(t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[c]; }); }
   function url(u) { return /^https:\/\//.test(u || "") ? e(u) : ""; }
   function lg() { var l = document.documentElement.lang || "fr"; return T[l] ? l : "fr"; }
   function tr(k) { var l = lg(); return (T[l] && T[l][k]) || T.fr[k] || ""; }
