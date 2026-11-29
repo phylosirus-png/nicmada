@@ -6,7 +6,7 @@
 <title>Espace client — N.I.C Mada</title>
 <meta name="description" content="Espace client N.I.C Mada : téléchargez vos logiciels et inscrivez-vous aux formations.">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://pisjdbpfsxidagjnfxxm.supabase.co wss://pisjdbpfsxidagjnfxxm.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://pisjdbpfsxidagjnfxxm.supabase.co wss://pisjdbpfsxidagjnfxxm.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <script>if(window.top!==window.self){document.documentElement.style.display="none";try{window.top.location=window.self.location.href}catch(e){}}</script>
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -125,6 +125,7 @@ select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:1
 .photos3 small{font-weight:700;font-size:12.5px}
 .photos3 input[type=file]{font-size:12px;padding:6px;margin:0}
 @media (max-width:640px){.item{flex-direction:column;align-items:flex-start}.acts{justify-content:flex-start}.row2{grid-template-columns:1fr}.back{display:none}}
+.cf-cap{margin:0 0 12px;min-height:0}.cf-cap:empty{display:none}
 </style>
 </head>
 <body>
@@ -167,6 +168,7 @@ select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:1
       <button type="button" class="tab" data-auth="signup" role="tab" data-t="tab_signup">Créer un compte</button>
     </div>
     <div id="m-auth" class="msg" role="alert"></div>
+    <div id="cf-cap" class="cf-cap"></div>
 
     <form id="f-login">
       <label for="li-email" data-t="email">Adresse e-mail</label>
@@ -300,7 +302,7 @@ const T = {
   e_login:"E-mail ou mot de passe incorrect.",e_confirm:"Confirmez d'abord votre adresse : ouvrez le lien reçu par e-mail.",
   e_exists:"Un compte existe déjà avec cette adresse. Connectez-vous ou utilisez « Mot de passe oublié ».",
   e_rate:"Trop de tentatives. Patientez quelques minutes puis réessayez.",e_net:"Connexion impossible. Vérifiez votre Internet et réessayez.",
-  e_generic:"Une erreur est survenue. Réessayez ou contactez-nous sur WhatsApp.",e_banned:"Votre compte est suspendu. Pour en savoir plus, contactez N.I.C Mada sur WhatsApp au 032 02 367 02.",note_warn:"Avertissement de N.I.C Mada",note_susp:"Votre compte a été suspendu",note_info:"Message de N.I.C Mada",note_ok:"J'ai compris",e_same:"Ce mot de passe est déjà votre mot de passe actuel. Choisissez-en un différent.",e_tags:"Les caractères < et > ne sont pas autorisés. Retirez-les puis réessayez.",e_weak:"Mot de passe trop facile à deviner. Mélangez lettres, chiffres et un symbole.",e_full:"Désolé, cette formation est complète.",e_unavail:"Cette formation n'est plus disponible.",
+  e_generic:"Une erreur est survenue. Réessayez ou contactez-nous sur WhatsApp.",e_banned:"Votre compte est suspendu. Pour en savoir plus, contactez N.I.C Mada sur WhatsApp au 032 02 367 02.",note_warn:"Avertissement de N.I.C Mada",note_susp:"Votre compte a été suspendu",note_info:"Message de N.I.C Mada",note_ok:"J'ai compris",e_same:"Ce mot de passe est déjà votre mot de passe actuel. Choisissez-en un différent.",e_tags:"Les caractères < et > ne sont pas autorisés. Retirez-les puis réessayez.",e_captcha:"La vérification anti-robot n'a pas abouti. Patientez quelques secondes ou rechargez la page, puis réessayez.",e_weak:"Mot de passe trop facile à deviner. Mélangez lettres, chiffres et un symbole.",e_full:"Désolé, cette formation est complète.",e_unavail:"Cette formation n'est plus disponible.",
   ok_signup_mail:"Compte créé ! Ouvrez l'e-mail que nous venons d'envoyer pour confirmer votre adresse, puis connectez-vous.",
   ok_link:"Si un compte existe avec cette adresse, un code vient d'être envoyé par e-mail. Pensez à vérifier les spams.",
   ok_password:"Mot de passe modifié. Vous êtes connecté.",ok_profile:"Profil enregistré.",ok_enroll:"Inscription enregistrée ! Nous vous contacterons pour la confirmer.",
@@ -322,7 +324,7 @@ const T = {
   e_login:"Diso ny mailaka na ny teny miafina.",e_confirm:"Hamafiso aloha ny adiresinao : sokafy ny rohy voaray tamin'ny mailaka.",
   e_exists:"Efa misy kaonty amin'io adiresy io. Midira na ampiasao ny « Adino ny teny miafina ».",
   e_rate:"Be loatra ny andrana. Miandrasa minitra vitsy dia andramo indray.",e_net:"Tsy afaka mifandray. Hamarino ny Internet-nao dia andramo indray.",
-  e_generic:"Nisy olana. Andramo indray na antsoy amin'ny WhatsApp izahay.",e_banned:"Voaato ny kaontinao. Raha mila fanazavana, antsoy ny N.I.C Mada amin'ny WhatsApp 032 02 367 02.",note_warn:"Fampitandremana avy amin'ny N.I.C Mada",note_susp:"Nato ny kaontinao",note_info:"Hafatra avy amin'ny N.I.C Mada",note_ok:"Azoko",e_same:"Io no teny miafinao ankehitriny. Misafidiana hafa.",e_tags:"Tsy azo ampiasaina ny marika < sy >. Esory ireo dia andramo indray.",e_weak:"Mora vinaniana loatra ny teny miafina. Afangaroy litera, isa ary marika.",e_full:"Miala tsiny, feno ity fiofanana ity.",e_unavail:"Tsy misy intsony ity fiofanana ity.",
+  e_generic:"Nisy olana. Andramo indray na antsoy amin'ny WhatsApp izahay.",e_banned:"Voaato ny kaontinao. Raha mila fanazavana, antsoy ny N.I.C Mada amin'ny WhatsApp 032 02 367 02.",note_warn:"Fampitandremana avy amin'ny N.I.C Mada",note_susp:"Nato ny kaontinao",note_info:"Hafatra avy amin'ny N.I.C Mada",note_ok:"Azoko",e_same:"Io no teny miafinao ankehitriny. Misafidiana hafa.",e_tags:"Tsy azo ampiasaina ny marika < sy >. Esory ireo dia andramo indray.",e_captcha:"Tsy vita ny fanamarinana fa tsy robot ianao. Miandrasa segondra vitsy na avereno sokafana ny pejy, dia andramo indray.",e_weak:"Mora vinaniana loatra ny teny miafina. Afangaroy litera, isa ary marika.",e_full:"Miala tsiny, feno ity fiofanana ity.",e_unavail:"Tsy misy intsony ity fiofanana ity.",
   ok_signup_mail:"Voaforona ny kaonty ! Sokafy ny mailaka vao nalefanay hanamafisana ny adiresinao, dia midira.",
   ok_link:"Raha misy kaonty amin'io adiresy io dia nalefa tamin'ny mailaka ny kaody. Jereo koa ny spam.",
   ok_password:"Voaova ny teny miafina. Efa tafiditra ianao.",ok_profile:"Voatahiry ny momba anao.",ok_enroll:"Voaray ny fisoratanao anarana ! Hiantso anao izahay hanamafy izany.",
@@ -344,7 +346,7 @@ const T = {
   e_login:"Incorrect email or password.",e_confirm:"Please confirm your address first: open the link we emailed you.",
   e_exists:"An account already exists with this address. Sign in or use “Forgot password”.",
   e_rate:"Too many attempts. Wait a few minutes and try again.",e_net:"Cannot connect. Check your Internet and try again.",
-  e_generic:"Something went wrong. Try again or contact us on WhatsApp.",e_banned:"Your account is suspended. For more information, contact N.I.C Mada on WhatsApp at +261 32 02 367 02.",note_warn:"Warning from N.I.C Mada",note_susp:"Your account was suspended",note_info:"Message from N.I.C Mada",note_ok:"Got it",e_same:"This is already your current password. Choose a different one.",e_tags:"The characters < and > are not allowed. Remove them and try again.",e_weak:"Password too easy to guess. Mix letters, numbers and a symbol.",e_full:"Sorry, this training is full.",e_unavail:"This training is no longer available.",
+  e_generic:"Something went wrong. Try again or contact us on WhatsApp.",e_banned:"Your account is suspended. For more information, contact N.I.C Mada on WhatsApp at +261 32 02 367 02.",note_warn:"Warning from N.I.C Mada",note_susp:"Your account was suspended",note_info:"Message from N.I.C Mada",note_ok:"Got it",e_same:"This is already your current password. Choose a different one.",e_tags:"The characters < and > are not allowed. Remove them and try again.",e_captcha:"The anti-robot check did not complete. Wait a few seconds or reload the page, then try again.",e_weak:"Password too easy to guess. Mix letters, numbers and a symbol.",e_full:"Sorry, this training is full.",e_unavail:"This training is no longer available.",
   ok_signup_mail:"Account created! Open the email we just sent to confirm your address, then sign in.",
   ok_link:"If an account exists for this address, a code has been sent by email. Check your spam folder too.",
   ok_password:"Password changed. You are signed in.",ok_profile:"Profile saved.",ok_enroll:"Registration received! We will contact you to confirm it.",
@@ -380,6 +382,7 @@ function fmtDate(d){
 }
 function errText(e){
   const m = ((e && (e.message || e.error_description)) || "").toLowerCase();
+  if (m.includes("captcha")) return t("e_captcha");
   if (m.includes("sans_balise")) return t("e_tags");
   if (m.includes("banned")) return t("e_banned");
   if (m.includes("invalid login")) return t("e_login");
@@ -448,12 +451,28 @@ function showAuth(which){
 document.querySelectorAll(".tab").forEach(b => b.onclick = () => showAuth(b.dataset.auth));
 $("b-forgot").onclick = () => { $("fo-email").value = $("li-email").value; showAuth("forgot"); };
 document.querySelectorAll("[data-back-login]").forEach(b => b.onclick = () => showAuth("login"));
+
+/* ---------------- Anti-robots (Cloudflare Turnstile) ---------------- */
+const CAPTCHA_KEY = "0x4AAAAAAGYeiGM5v4uePoAx";
+let capId = null;
+window.nicCap = () => {
+  const el = document.getElementById("cf-cap"); if (!el || capId !== null || !window.turnstile) return;
+  capId = turnstile.render(el, { sitekey: CAPTCHA_KEY, language: (typeof LANG !== "undefined" && LANG === "en") ? "en" : "fr", theme: "light", size: "flexible", "refresh-expired": "auto" });
+};
+if (window.turnstile) window.nicCap();
+async function capToken(){
+  if (!window.turnstile || capId === null) return undefined;          // script bloqué : Supabase décidera
+  for (let i = 0; i < 40; i++) { const tk = turnstile.getResponse(capId); if (tk) return tk; await new Promise(r => setTimeout(r, 250)); }
+  return undefined;
+}
+function capReset(){ try { if (window.turnstile && capId !== null) turnstile.reset(capId); } catch (e) {} }
 const redirectTo = location.origin + location.pathname;   // sans #… : Supabase y ajoute ses propres paramètres
 
 $("f-login").onsubmit = async e => {
   e.preventDefault(); const f=e.target; busy(f,true); clearMsg("m-auth");
-  const { error } = await sb.auth.signInWithPassword({ email:$("li-email").value.trim(), password:$("li-pass").value });
-  busy(f,false);
+  const captchaToken = await capToken();
+  const { error } = await sb.auth.signInWithPassword({ email:$("li-email").value.trim(), password:$("li-pass").value, options:{ captchaToken } });
+  capReset(); busy(f,false);
   if (error) msg("m-auth", errText(error), "err");
 };
 
@@ -465,9 +484,9 @@ $("f-signup").onsubmit = async e => {
   busy(f,true);
   const { data, error } = await sb.auth.signUp({
     email:$("su-email").value.trim(), password:p1,
-    options:{ emailRedirectTo:redirectTo, data:{ nom:$("su-nom").value.trim(), telephone:$("su-tel").value.trim() } }
+    options:{ emailRedirectTo:redirectTo, captchaToken:await capToken(), data:{ nom:$("su-nom").value.trim(), telephone:$("su-tel").value.trim() } }
   });
-  busy(f,false);
+  capReset(); busy(f,false);
   if (error) return msg("m-auth", errText(error), "err");
   // Supabase renvoie un utilisateur sans "identities" si l'adresse existe déjà
   if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) return msg("m-auth", t("e_exists"), "err");
@@ -476,15 +495,17 @@ $("f-signup").onsubmit = async e => {
 
 $("f-forgot").onsubmit = async e => {
   e.preventDefault(); const f=e.target; busy(f,true);
-  const { error } = await sb.auth.resetPasswordForEmail($("fo-email").value.trim(), { redirectTo });
-  busy(f,false);
+  const { error } = await sb.auth.resetPasswordForEmail($("fo-email").value.trim(), { redirectTo, captchaToken: await capToken() });
+  capReset(); busy(f,false);
+  if (error && /captcha/i.test(error.message||"")) return msg("m-auth", t("e_captcha"), "err");
   if (error && !/rate|security/i.test(error.message||"")) return msg("m-auth", errText(error), "err");
   if (error) return msg("m-auth", t("e_rate"), "err");
   showAuth("code"); msg("m-auth", t("ok_link"), "ok"); $("co-code").focus();
 };
 $("b-resend").onclick = async () => {
-  const { error } = await sb.auth.resetPasswordForEmail($("fo-email").value.trim(), { redirectTo });
-  msg("m-auth", error ? t("e_rate") : t("ok_resent"), error ? "err" : "ok");
+  const { error } = await sb.auth.resetPasswordForEmail($("fo-email").value.trim(), { redirectTo, captchaToken: await capToken() });
+  capReset();
+  msg("m-auth", error ? (/captcha/i.test(error.message||"") ? t("e_captcha") : t("e_rate")) : t("ok_resent"), error ? "err" : "ok");
 };
 $("f-code").onsubmit = async e => {
   e.preventDefault(); const f=e.target; clearMsg("m-auth");
@@ -673,5 +694,6 @@ document.addEventListener("click", async e => {
 </script>
 <script src="js/ma-boutique.js"></script>
 <script src="js/partage.js"></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=nicCap" async defer></script>
 </body>
 </html>
