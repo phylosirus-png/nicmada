@@ -181,7 +181,7 @@ try { LANG = localStorage.getItem("lang") || ((navigator.language || "").slice(0
 if (!T[LANG]) LANG = "fr";
 const t = k => T[LANG][k] || T.fr[k] || k;
 const $ = id => document.getElementById(id);
-const esc = s => { const d = document.createElement("div"); d.textContent = s == null ? "" : String(s); return d.innerHTML; };
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[c]);
 const fmt = (s, ...a) => a.reduce((r, x) => r.replace("%s", x), s);
 const waNum = n => { let d = (n || "").replace(/\D/g, ""); if (d.startsWith("0")) d = "261" + d.slice(1); return d.length >= 9 ? d : ""; };
 const SLUG = new URLSearchParams(location.search).get("b");

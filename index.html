@@ -731,7 +731,7 @@ function vendeurHtml(p, t){
     ${w?`<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/${w}?text=${encodeURIComponent(t("v_msg")+" "+p.nom+(p.prix?" ("+p.prix+")":""))}">${esc(t("v_contact"))}</a>`
        : tel?`<a class="btn btn-gold" href="tel:${esc(tel)}">${esc(t("v_call"))}</a>`:""}`;
 }
-function esc(t){ const d=document.createElement("div"); d.textContent=t; return d.innerHTML; }
+function esc(t){ return String(t==null?"":t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[c]); }
 
 function renderBoutique(l){
   const t=k=>T[l][k]||T.fr[k]||k;
