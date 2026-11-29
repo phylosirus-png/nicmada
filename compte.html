@@ -30,6 +30,10 @@ header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0
 .logo img{width:40px;height:40px}
 .logo b{font-family:var(--brand);font-size:21px;color:var(--blue)}
 .logo b span{color:var(--gold)}
+.logo .bn{display:flex;flex-direction:column;line-height:1.05}
+.logo .bn small{font-size:10.5px;font-weight:600;color:var(--muted);letter-spacing:.4px;margin-top:3px;white-space:nowrap}
+@media (max-width:520px){.logo .bn small{display:none}}
+.pwrule{display:flex;gap:8px;align-items:flex-start;background:#fff8e6;border:1px solid #f3dca4;color:#7a5a00;border-radius:10px;padding:9px 12px;font-size:13.5px;line-height:1.4;margin:2px 0 14px}
 .right{display:flex;align-items:center;gap:12px}
 .back{font-size:14.5px;font-weight:600;text-decoration:none;color:var(--muted)}
 .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
@@ -39,7 +43,7 @@ header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0
 .band{background:linear-gradient(135deg,#0f2a78,#1a3aa0 60%,#2348c4);color:#fff;padding:38px 0 90px}
 .band h1{font-size:clamp(26px,4vw,36px)}
 .band p{opacity:.85;max-width:620px}
-main{margin-top:-64px;padding-bottom:70px}
+main.wrap{padding-top:34px;padding-bottom:70px}
 
 .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:0 14px 34px rgba(12,22,51,.06)}
 .auth{max-width:460px;margin:0 auto}
@@ -132,7 +136,7 @@ select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:1
 <body>
 <header>
   <div class="wrap nav">
-    <a class="logo" href="./"><img src="img/logo-192.webp" alt="Logo N.I.C Mada" width="40" height="40"><b>N.I.C <span>Mada</span></b></a>
+    <a class="logo" href="./"><img src="img/logo-192.webp" alt="Logo N.I.C Mada" width="40" height="40"><span class="bn"><b>N.I.C <span>Mada</span></b><small>North Informatics Center Madagascar</small></span></a>
     <div class="right">
       <a class="back" href="./" data-t="back">← Retour au site</a>
       <div class="lang" role="group" aria-label="Langue">
@@ -144,10 +148,6 @@ select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:1
   </div>
 </header>
 
-<div class="band"><div class="wrap">
-  <h1 data-t="title">Espace client</h1>
-  <p data-t="subtitle">Téléchargez vos logiciels et inscrivez-vous à nos formations.</p>
-</div></div>
 
 <main class="wrap">
 
@@ -193,6 +193,7 @@ select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:1
         <div><label for="su-pass2" data-t="password2">Confirmer</label>
           <input id="su-pass2" type="password" autocomplete="new-password" required minlength="8"></div>
       </div>
+      <p class="pwrule"><span aria-hidden="true">🔒</span><span data-t="pw_rule">Au moins 8 caractères, avec au moins une lettre et un chiffre.</span></p>
       <div class="hp" aria-hidden="true"><label for="su-site">Site web</label><input id="su-site" name="site" type="text" tabindex="-1" autocomplete="off"></div>
       <label class="check"><input id="su-ok" type="checkbox" required><span><span data-t="accept">J'accepte la</span> <a href="mentions-legales.html#donnees" target="_blank" data-t="privacy">politique de confidentialité</a>.</span></label>
       <button class="btn btn-gold btn-full" type="submit" data-t="do_signup">Créer mon compte</button>
@@ -304,7 +305,7 @@ const T = {
   e_login:"E-mail ou mot de passe incorrect.",e_confirm:"Confirmez d'abord votre adresse : ouvrez le lien reçu par e-mail.",
   e_exists:"Un compte existe déjà avec cette adresse. Connectez-vous ou utilisez « Mot de passe oublié ».",
   e_rate:"Trop de tentatives. Patientez quelques minutes puis réessayez.",e_net:"Connexion impossible. Vérifiez votre Internet et réessayez.",
-  e_generic:"Une erreur est survenue. Réessayez ou contactez-nous sur WhatsApp.",e_banned:"Votre compte est suspendu. Pour en savoir plus, contactez N.I.C Mada sur WhatsApp au 032 02 367 02.",note_warn:"Avertissement de N.I.C Mada",note_susp:"Votre compte a été suspendu",note_info:"Message de N.I.C Mada",note_ok:"J'ai compris",e_same:"Ce mot de passe est déjà votre mot de passe actuel. Choisissez-en un différent.",e_tags:"Les caractères < et > ne sont pas autorisés. Retirez-les puis réessayez.",cap_wait:"Vérification anti-robot en cours, un instant…",e_jetable:"Les adresses e-mail jetables (yopmail, mailinator…) ne sont pas acceptées. Utilisez votre adresse e-mail habituelle.",e_captcha:"Cochez d'abord la case « Vérifiez que vous êtes humain » au-dessus du formulaire, puis réessayez. Si elle n'apparaît pas, rechargez la page.",e_weak:"Mot de passe trop facile à deviner. Mélangez lettres, chiffres et un symbole.",e_full:"Désolé, cette formation est complète.",e_unavail:"Cette formation n'est plus disponible.",
+  e_generic:"Une erreur est survenue. Réessayez ou contactez-nous sur WhatsApp.",e_banned:"Votre compte est suspendu. Pour en savoir plus, contactez N.I.C Mada sur WhatsApp au 032 02 367 02.",note_warn:"Avertissement de N.I.C Mada",note_susp:"Votre compte a été suspendu",note_info:"Message de N.I.C Mada",note_ok:"J'ai compris",e_same:"Ce mot de passe est déjà votre mot de passe actuel. Choisissez-en un différent.",e_tags:"Les caractères < et > ne sont pas autorisés. Retirez-les puis réessayez.",cap_wait:"Vérification anti-robot en cours, un instant…",e_jetable:"Les adresses e-mail jetables (yopmail, mailinator…) ne sont pas acceptées. Utilisez votre adresse e-mail habituelle.",e_captcha:"Cochez d'abord la case « Vérifiez que vous êtes humain » au-dessus du formulaire, puis réessayez. Si elle n'apparaît pas, rechargez la page.",e_weak:"Mot de passe trop faible. Il faut au moins 8 caractères, avec au moins une lettre et un chiffre.",pw_rule:"Au moins 8 caractères, avec au moins une lettre et un chiffre.",e_full:"Désolé, cette formation est complète.",e_unavail:"Cette formation n'est plus disponible.",
   ok_signup_mail:"Compte créé ! Ouvrez l'e-mail que nous venons d'envoyer pour confirmer votre adresse, puis connectez-vous.",
   ok_link:"Si un compte existe avec cette adresse, un code vient d'être envoyé par e-mail. Pensez à vérifier les spams.",
   ok_password:"Mot de passe modifié. Vous êtes connecté.",ok_profile:"Profil enregistré.",ok_enroll:"Inscription enregistrée ! Nous vous contacterons pour la confirmer.",
@@ -326,7 +327,7 @@ const T = {
   e_login:"Diso ny mailaka na ny teny miafina.",e_confirm:"Hamafiso aloha ny adiresinao : sokafy ny rohy voaray tamin'ny mailaka.",
   e_exists:"Efa misy kaonty amin'io adiresy io. Midira na ampiasao ny « Adino ny teny miafina ».",
   e_rate:"Be loatra ny andrana. Miandrasa minitra vitsy dia andramo indray.",e_net:"Tsy afaka mifandray. Hamarino ny Internet-nao dia andramo indray.",
-  e_generic:"Nisy olana. Andramo indray na antsoy amin'ny WhatsApp izahay.",e_banned:"Voaato ny kaontinao. Raha mila fanazavana, antsoy ny N.I.C Mada amin'ny WhatsApp 032 02 367 02.",note_warn:"Fampitandremana avy amin'ny N.I.C Mada",note_susp:"Nato ny kaontinao",note_info:"Hafatra avy amin'ny N.I.C Mada",note_ok:"Azoko",e_same:"Io no teny miafinao ankehitriny. Misafidiana hafa.",e_tags:"Tsy azo ampiasaina ny marika < sy >. Esory ireo dia andramo indray.",cap_wait:"Eo am-panamarinana fa tsy robot ianao, miandrasa kely…",e_jetable:"Tsy ekena ny adiresy mailaka vonjimaika (yopmail, mailinator…). Ampiasao ny adiresy mailakao mahazatra.",e_captcha:"Kitiho aloha ilay boaty « Vérifiez que vous êtes humain » eo ambonin'ny taratasy, dia andramo indray. Raha tsy hita izy, avereno sokafana ny pejy.",e_weak:"Mora vinaniana loatra ny teny miafina. Afangaroy litera, isa ary marika.",e_full:"Miala tsiny, feno ity fiofanana ity.",e_unavail:"Tsy misy intsony ity fiofanana ity.",
+  e_generic:"Nisy olana. Andramo indray na antsoy amin'ny WhatsApp izahay.",e_banned:"Voaato ny kaontinao. Raha mila fanazavana, antsoy ny N.I.C Mada amin'ny WhatsApp 032 02 367 02.",note_warn:"Fampitandremana avy amin'ny N.I.C Mada",note_susp:"Nato ny kaontinao",note_info:"Hafatra avy amin'ny N.I.C Mada",note_ok:"Azoko",e_same:"Io no teny miafinao ankehitriny. Misafidiana hafa.",e_tags:"Tsy azo ampiasaina ny marika < sy >. Esory ireo dia andramo indray.",cap_wait:"Eo am-panamarinana fa tsy robot ianao, miandrasa kely…",e_jetable:"Tsy ekena ny adiresy mailaka vonjimaika (yopmail, mailinator…). Ampiasao ny adiresy mailakao mahazatra.",e_captcha:"Kitiho aloha ilay boaty « Vérifiez que vous êtes humain » eo ambonin'ny taratasy, dia andramo indray. Raha tsy hita izy, avereno sokafana ny pejy.",e_weak:"Malemy loatra ny teny miafina. Tokony ho marika 8 farafahakeliny, misy litera iray sy isa iray farafahakeliny.",pw_rule:"Marika 8 farafahakeliny, misy litera iray sy isa iray farafahakeliny.",e_full:"Miala tsiny, feno ity fiofanana ity.",e_unavail:"Tsy misy intsony ity fiofanana ity.",
   ok_signup_mail:"Voaforona ny kaonty ! Sokafy ny mailaka vao nalefanay hanamafisana ny adiresinao, dia midira.",
   ok_link:"Raha misy kaonty amin'io adiresy io dia nalefa tamin'ny mailaka ny kaody. Jereo koa ny spam.",
   ok_password:"Voaova ny teny miafina. Efa tafiditra ianao.",ok_profile:"Voatahiry ny momba anao.",ok_enroll:"Voaray ny fisoratanao anarana ! Hiantso anao izahay hanamafy izany.",
@@ -348,7 +349,7 @@ const T = {
   e_login:"Incorrect email or password.",e_confirm:"Please confirm your address first: open the link we emailed you.",
   e_exists:"An account already exists with this address. Sign in or use “Forgot password”.",
   e_rate:"Too many attempts. Wait a few minutes and try again.",e_net:"Cannot connect. Check your Internet and try again.",
-  e_generic:"Something went wrong. Try again or contact us on WhatsApp.",e_banned:"Your account is suspended. For more information, contact N.I.C Mada on WhatsApp at +261 32 02 367 02.",note_warn:"Warning from N.I.C Mada",note_susp:"Your account was suspended",note_info:"Message from N.I.C Mada",note_ok:"Got it",e_same:"This is already your current password. Choose a different one.",e_tags:"The characters < and > are not allowed. Remove them and try again.",cap_wait:"Anti-robot check in progress, one moment…",e_jetable:"Disposable email addresses (yopmail, mailinator…) are not accepted. Please use your usual email address.",e_captcha:"First tick the “Verify you are human” box above the form, then try again. If it does not appear, reload the page.",e_weak:"Password too easy to guess. Mix letters, numbers and a symbol.",e_full:"Sorry, this training is full.",e_unavail:"This training is no longer available.",
+  e_generic:"Something went wrong. Try again or contact us on WhatsApp.",e_banned:"Your account is suspended. For more information, contact N.I.C Mada on WhatsApp at +261 32 02 367 02.",note_warn:"Warning from N.I.C Mada",note_susp:"Your account was suspended",note_info:"Message from N.I.C Mada",note_ok:"Got it",e_same:"This is already your current password. Choose a different one.",e_tags:"The characters < and > are not allowed. Remove them and try again.",cap_wait:"Anti-robot check in progress, one moment…",e_jetable:"Disposable email addresses (yopmail, mailinator…) are not accepted. Please use your usual email address.",e_captcha:"First tick the “Verify you are human” box above the form, then try again. If it does not appear, reload the page.",e_weak:"Password too weak. Use at least 8 characters, including at least one letter and one number.",pw_rule:"At least 8 characters, including at least one letter and one number.",e_full:"Sorry, this training is full.",e_unavail:"This training is no longer available.",
   ok_signup_mail:"Account created! Open the email we just sent to confirm your address, then sign in.",
   ok_link:"If an account exists for this address, a code has been sent by email. Check your spam folder too.",
   ok_password:"Password changed. You are signed in.",ok_profile:"Profile saved.",ok_enroll:"Registration received! We will contact you to confirm it.",
@@ -487,6 +488,7 @@ $("f-signup").onsubmit = async e => {
   if ($("su-site").value || Date.now() - OUVERT_LE < 3000) { f.reset(); showAuth("login"); return msg("m-auth", t("ok_signup_mail"), "ok"); }   // robot : on ne crée rien
   const p1=$("su-pass").value, p2=$("su-pass2").value;
   if (p1.length < 8) return msg("m-auth", t("e_pass_len"), "err");
+  if (!/[A-Za-z]/.test(p1) || !/\d/.test(p1)) return msg("m-auth", t("e_weak"), "err");
   if (p1 !== p2) return msg("m-auth", t("e_pass_match"), "err");
   busy(f,true);
   const { data, error } = await sb.auth.signUp({
