@@ -34,6 +34,8 @@
       }
       if (url(s.lien_play)) h += '<a class="more" href="' + url(s.lien_play) + '" target="_blank" rel="noopener">' + e(tr("play")) + "</a>";
       if (url(s.lien_info)) h += '<a class="more" href="' + url(s.lien_info) + '" target="_blank" rel="noopener">' + e(tr("dl")) + "</a>";
+      var page = "https://nicmada.com/" + (l === "fr" ? "" : l + "/") + "#logiciels";
+      h += '<button type="button" class="shr" data-share data-share-url="' + e(page) + '" data-share-title="' + e(s.nom) + '" data-share-text="' + e(tr("sh_txt") + " " + s.nom + " — N.I.C Mada") + '">' + e(tr("sh_soft")) + "</button>";
       return h + "</div>";
     }).join("");
   }
@@ -61,7 +63,6 @@
   var setLangOrig = window.setLang;
   if (typeof setLangOrig === "function") {
     window.setLang = function (l) { setLangOrig(l); renderLogiciels(); renderAnnonce(); };
-    document.querySelectorAll(".lang button").forEach(function (b) { b.onclick = function () { window.setLang(b.dataset.lang); }; });
   }
 
   /* ---- Chargement ---- */

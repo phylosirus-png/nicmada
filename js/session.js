@@ -56,7 +56,7 @@
       // pages sans lien « Mon compte » (mentions légales, 404) : on l'ajoute dans l'en-tête
       var hw = document.querySelector("header .wrap"); if (!hw) return;
       hw.style.display = "flex"; hw.style.alignItems = "center"; hw.style.justifyContent = "space-between";
-      acct = document.createElement("a"); acct.className = "acct"; acct.href = "compte.html";
+      acct = document.createElement("a"); acct.className = "acct"; acct.href = "/compte.html";
       acct.style.cssText = "font-weight:700;font-size:14px;text-decoration:none;color:#0f2a78;background:#fff;border:1.5px solid #e2e7f3;padding:7px 14px;border-radius:999px";
       acct.innerHTML = "👤 <span class='acct-t'>" + esc(t("acct")) + "</span>"; hw.appendChild(acct);
     }
@@ -69,9 +69,9 @@
     var box = document.createElement("div"); box.className = "nic-user";
     box.innerHTML = '<button type="button" aria-haspopup="true" aria-expanded="false"><span class="nic-av">' + init + '</span><span class="nic-nm">' + esc(t("hi")) + " " + esc(nom) + ' ▾</span></button>' +
       '<div class="nic-menu" role="menu"><div class="who"><b>' + esc(nom) + "</b>" + esc(s.user.email || "") + "</div>" +
-      '<a role="menuitem" href="compte.html">👤 ' + esc(t("space")) + '</a>' +
-      '<a role="menuitem" href="compte.html#formations">🎓 ' + esc(t("forms")) + '</a>' +
-      '<a role="menuitem" href="compte.html#logiciels">⬇ ' + esc(t("soft")) + '</a>' +
+      '<a role="menuitem" href="/compte.html">👤 ' + esc(t("space")) + '</a>' +
+      '<a role="menuitem" href="/compte.html#formations">🎓 ' + esc(t("forms")) + '</a>' +
+      '<a role="menuitem" href="/compte.html#logiciels">⬇ ' + esc(t("soft")) + '</a>' +
       '<button role="menuitem" type="button" class="out">↩ ' + esc(t("out")) + "</button></div>";
     if (acct.classList.contains("acct")) { original = acct; acct.replaceWith(box); } else { acct.replaceWith(box); }
     var b = box.querySelector("button");
