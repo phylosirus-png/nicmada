@@ -599,7 +599,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue-2);
 .xbar{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(90deg,#06123d,#0d2a86 50%,#06123d);color:#fff;border-bottom:1px solid rgba(255,215,106,.35)}
 .xbar::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,230,150,.28) 48%,rgba(255,255,255,.45) 50%,rgba(255,230,150,.28) 52%,transparent 70%);transform:translateX(-100%);animation:xbSweep 4.5s ease-in-out infinite}
 .xbar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,#ffd76a,#fff4c2,#ffd76a,transparent);background-size:50% 100%;background-repeat:no-repeat;animation:xbLine 3s linear infinite}
-.xbar-in{display:flex;align-items:center;justify-content:center;gap:12px 24px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.xbar-in{display:flex;align-items:center;justify-content:center;gap:12px 30px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.xb-txt{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
 .xb-spark{color:#ffd76a;font-size:24px;animation:xbTwinkle 1.6s ease-in-out infinite}
 .xb-title{font-family:"Elephant","Georgia",serif;font-weight:400;font-size:27px;letter-spacing:.2px;background:linear-gradient(90deg,#ffd76a,#fff6d0,#f2b630,#fff6d0,#ffd76a);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:xbShine 3s linear infinite;white-space:nowrap}
 .xb-rot{position:relative;display:inline-grid;font-family:"Elephant","Georgia",serif;font-weight:400;font-size:19px;color:#eef3ff;text-align:left}
@@ -614,8 +615,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue-2);
 @keyframes xbShine{to{background-position:-200% 0}}
 @keyframes xbRot{0%{opacity:0;transform:translateY(70%)}6%,44%{opacity:1;transform:none}50%,100%{opacity:0;transform:translateY(-70%)}}
 @keyframes xbPulse{0%{box-shadow:0 0 0 0 rgba(255,215,106,.75)}70%{box-shadow:0 0 0 12px rgba(255,215,106,0)}100%{box-shadow:0 0 0 0 rgba(255,215,106,0)}}
-@media (max-width:1180px){.xb-rot{flex:1 1 100%;justify-items:center;text-align:center}}
-@media (max-width:720px){.xbar-in{gap:8px 12px;min-height:0;padding-top:12px;padding-bottom:13px}.xb-spark{display:none}.xb-title{font-size:22px;width:100%;text-align:center;white-space:normal}.xb-rot>span{white-space:normal}.xb-rot{font-size:15.5px}.xb-cta{font-size:15px;padding:8px 18px}}
+@media (max-width:720px){.xb-txt{align-items:center;width:100%}.xb-rot{justify-items:center;text-align:center}.xbar-in{gap:8px 12px;min-height:0;padding-top:12px;padding-bottom:13px}.xb-spark{display:none}.xb-title{font-size:22px;width:100%;text-align:center;white-space:normal}.xb-rot>span{white-space:normal}.xb-rot{font-size:15.5px}.xb-cta{font-size:15px;padding:8px 18px}}
 @media (prefers-reduced-motion:reduce){.xbar::before,.xbar::after,.xb-spark,.xb-title,.xb-cta{animation:none}.xb-rot>span{animation:none;opacity:1;transform:none;position:static}.xb-rot{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}}
 /* ---------- Section « sur mesure » ---------- */
 #sur-mesure{background:radial-gradient(700px 360px at 90% 0,rgba(232,176,42,.22),transparent 60%),linear-gradient(160deg,#0a1d58,#16389c 60%,#1f47b8);color:#fff}
@@ -675,8 +675,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue-2);
 <div class="xbar" role="complementary" aria-label="Logiciels sur mesure et sites web">
   <div class="wrap xbar-in">
     <span class="xb-spark" aria-hidden="true">✦</span>
-    <b class="xb-title" data-i18n="xb_t">Vos idées méritent des experts</b>
-    <span class="xb-rot"><span data-i18n="xb_1">Logiciels pro sur mesure, pensés pour votre métier</span><span data-i18n="xb_3">De l'idée à la mise en ligne, on s'occupe de tout</span></span>
+    <span class="xb-txt"><b class="xb-title" data-i18n="xb_t">Vos idées méritent des experts</b>
+    <span class="xb-rot"><span data-i18n="xb_1">Logiciels pro sur mesure, pensés pour votre métier</span><span data-i18n="xb_3">De l'idée à la mise en ligne, on s'occupe de tout</span></span></span>
     <a class="xb-cta" href="#sur-mesure" data-i18n="xb_cta">Parlons de votre projet →</a>
   </div>
 </div>
