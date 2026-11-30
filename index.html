@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>N.I.C Mada — Informatique à Diego-Suarez (Antsiranana) | Vente, réparation, logiciels gratuits, formation</title>
-<meta name="description" content="N.I.C Mada à Diego-Suarez (Antsiranana), Madagascar : vente et réparation d'ordinateurs et d'imprimantes depuis 2014, logiciels professionnels à télécharger gratuitement, sites web clé en main, formations, électricité du bâtiment, groupes électrogènes, maintenance biomédicale.">
+<meta name="description" content="N.I.C Mada à Diego-Suarez (Antsiranana), Madagascar : vente et réparation d'ordinateurs et d'imprimantes (plus de 10 ans d'expérience), logiciels professionnels sur mesure et à télécharger gratuitement, sites web clé en main, formations, électricité du bâtiment, groupes électrogènes, maintenance biomédicale.">
 <link rel="canonical" href="https://nicmada.com/">
 <link rel="alternate" hreflang="fr" href="https://nicmada.com/">
 <link rel="alternate" hreflang="mg" href="https://nicmada.com/mg/">
 <link rel="alternate" hreflang="en" href="https://nicmada.com/en/">
 <link rel="alternate" hreflang="x-default" href="https://nicmada.com/">
 <meta property="og:title" content="N.I.C Mada — Informatique à Diego-Suarez, Madagascar">
-<meta property="og:description" content="Vente et réparation d'ordinateurs depuis 2014, logiciels professionnels gratuits, sites web clé en main et formations. L'expérience juge la théorie !">
+<meta property="og:description" content="Logiciels professionnels sur mesure, sites web clé en main, vente et réparation d'ordinateurs : plus de 10 ans d'expérience. L'expérience juge la théorie !">
 <meta property="og:url" content="https://nicmada.com/">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
@@ -484,7 +484,7 @@ footer{background:var(--ink);color:#c9d1e6;padding:56px 0 0;font-size:14.5px}
 :root{--grid:rgba(31,63,174,.07);--glow:rgba(31,63,174,.18);--mono:ui-monospace,"Cascadia Code","Consolas","SFMono-Regular",monospace}
 main{counter-reset:sec}
 /* Fond « plan technique » : quadrillage fin + halos */
-#boutique,#services,#logiciels,#apropos,#contact{position:relative;isolation:isolate;overflow:hidden;counter-increment:sec}
+#sur-mesure,#boutique,#services,#logiciels,#apropos,#contact{position:relative;isolation:isolate;overflow:hidden;counter-increment:sec}
 #boutique,#apropos,#contact{background:
   radial-gradient(900px 420px at 100% 0%,rgba(31,63,174,.07),transparent 70%),
   radial-gradient(700px 380px at 0% 100%,rgba(232,176,42,.08),transparent 70%),#fff}
@@ -595,6 +595,40 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue-2);
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
 .reveal.in{opacity:1;transform:none;transition:opacity .6s ease,transform .3s ease,box-shadow .25s,border-color .2s}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.kicker::after,.trust div::after{animation:none}}
+/* ---------- Barre « Confiez vos projets aux experts » ---------- */
+.xbar{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(90deg,#06123d,#0d2a86 50%,#06123d);color:#fff;border-bottom:1px solid rgba(255,215,106,.35)}
+.xbar::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,230,150,.28) 48%,rgba(255,255,255,.45) 50%,rgba(255,230,150,.28) 52%,transparent 70%);transform:translateX(-100%);animation:xbSweep 4.5s ease-in-out infinite}
+.xbar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,#ffd76a,#fff4c2,#ffd76a,transparent);background-size:50% 100%;background-repeat:no-repeat;animation:xbLine 3s linear infinite}
+.xbar-in{display:flex;align-items:center;justify-content:center;gap:18px;min-height:52px;padding-top:6px;padding-bottom:6px;flex-wrap:wrap}
+.xb-spark{color:#ffd76a;font-size:18px;animation:xbTwinkle 1.6s ease-in-out infinite}
+.xb-title{font-family:var(--brand);font-size:19px;letter-spacing:.3px;background:linear-gradient(90deg,#ffd76a,#fff6d0,#f2b630,#fff6d0,#ffd76a);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:xbShine 3s linear infinite;white-space:nowrap}
+.xb-rot{position:relative;display:inline-grid;font-weight:700;font-size:15.5px;color:#e6edff;min-width:300px;text-align:left}
+.xb-rot>span{grid-area:1/1;white-space:nowrap;opacity:0;transform:translateY(70%);animation:xbRot 7s infinite}
+.xb-rot>span:nth-child(2){animation-delay:3.5s}
+.xb-rot>span::before{content:"▸ ";color:#ffd76a}
+.xb-cta{position:relative;background:linear-gradient(135deg,#ffd76a,#e8a91c);color:#0b1f5e;font-weight:800;font-size:14.5px;text-decoration:none;padding:7px 18px;border-radius:999px;white-space:nowrap;animation:xbPulse 1.6s ease-out infinite}
+.xb-cta:hover{filter:brightness(1.08)}
+@keyframes xbSweep{0%{transform:translateX(-100%)}55%,100%{transform:translateX(100%)}}
+@keyframes xbLine{from{background-position:-50% 0}to{background-position:150% 0}}
+@keyframes xbTwinkle{0%,100%{opacity:1;transform:scale(1) rotate(0)}50%{opacity:.35;transform:scale(.7) rotate(45deg)}}
+@keyframes xbShine{to{background-position:-200% 0}}
+@keyframes xbRot{0%{opacity:0;transform:translateY(70%)}6%,44%{opacity:1;transform:none}50%,100%{opacity:0;transform:translateY(-70%)}}
+@keyframes xbPulse{0%{box-shadow:0 0 0 0 rgba(255,215,106,.75)}70%{box-shadow:0 0 0 12px rgba(255,215,106,0)}100%{box-shadow:0 0 0 0 rgba(255,215,106,0)}}
+@media (max-width:720px){.xbar-in{gap:6px 12px;min-height:0;padding-top:9px;padding-bottom:10px}.xb-spark{display:none}.xb-title{font-size:16.5px;width:100%;text-align:center;white-space:normal}.xb-rot>span{white-space:normal}.xb-rot{min-width:0;font-size:13.5px;text-align:center;justify-items:center}.xb-cta{font-size:13px;padding:5px 14px}}
+@media (prefers-reduced-motion:reduce){.xbar::before,.xbar::after,.xb-spark,.xb-title,.xb-cta{animation:none}.xb-rot>span{animation:none;opacity:1;transform:none;position:static}.xb-rot{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}}
+/* ---------- Section « sur mesure » ---------- */
+#sur-mesure{background:radial-gradient(700px 360px at 90% 0,rgba(232,176,42,.22),transparent 60%),linear-gradient(160deg,#0a1d58,#16389c 60%,#1f47b8);color:#fff}
+#sur-mesure .kicker{color:#ffd76a;background:rgba(255,255,255,.08);border-color:rgba(255,215,106,.35)}
+#sur-mesure h2{color:#fff}#sur-mesure .head p{color:#d6e0ff}
+.sm-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media (max-width:820px){.sm-grid{grid-template-columns:1fr}}
+.sm-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:30px 28px;display:flex;flex-direction:column;gap:14px;backdrop-filter:blur(4px)}
+.sm-card .ico{font-size:34px;width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,#f5c75a,#e3a51c);box-shadow:0 10px 24px rgba(227,165,28,.35)}
+.sm-card h3{font-size:23px;color:#fff;margin:0}.sm-card p{color:#d6e0ff;margin:0}
+.sm-card ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;color:#fff;font-weight:600}
+.sm-card li::before{content:"✔";color:#ffd76a;margin-right:9px}
+.sm-btns{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap}.sm-card .btn{background:#1fa855;color:#fff}.sm-card .sm-mail{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55)}.sm-card .sm-mail:hover{background:rgba(255,255,255,.12)}
+.sm-mailto{margin-top:26px;text-align:center;color:#d6e0ff;font-size:16px}.sm-mailto a{color:#ffd76a;font-weight:800}.sm-ref{margin-top:10px;color:#c8d4ff;font-size:15px;text-align:center}.sm-ref b{color:#ffd76a}
 </style>
 </head>
 <body>
@@ -622,6 +656,14 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue-2);
     </div>
   </div>
 </header>
+<div class="xbar" role="complementary" aria-label="Logiciels sur mesure et sites web">
+  <div class="wrap xbar-in">
+    <span class="xb-spark" aria-hidden="true">✦</span>
+    <b class="xb-title" data-i18n="xb_t">Confiez vos projets aux experts</b>
+    <span class="xb-rot"><span data-i18n="xb_1">Logiciels professionnels sur mesure</span><span data-i18n="xb_2">Sites web clé en main</span></span>
+    <a class="xb-cta" href="#sur-mesure" data-i18n="xb_cta">Devis gratuit →</a>
+  </div>
+</div>
 
 <main id="top">
 <section class="hero">
@@ -630,7 +672,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue-2);
    <div class="hero-text">
     <div class="tags"><span data-i18n="tg1">💻 Informatique</span><span data-i18n="tg2">⚡ Électricité & énergie</span><span data-i18n="tg3">🩺 Biomédical</span><span data-i18n="tg4">🚗 Mécanique auto</span></div>
     <h1 data-i18n-html="hero_title">L'expérience juge <em>la théorie&nbsp;!</em></h1>
-    <p data-i18n="hero_text">Vente et réparation d'ordinateurs depuis 2014, logiciels professionnels et formations. Installation électrique du bâtiment, groupes électrogènes, maintenance biomédicale et mécanique automobile.</p>
+    <p data-i18n="hero_text">Plus de 10 ans d'expérience dans la vente et la réparation d'ordinateurs, logiciels professionnels et formations. Installation électrique du bâtiment, groupes électrogènes, maintenance biomédicale et mécanique automobile.</p>
     <div class="btns">
       <a href="#contact" class="btn btn-gold" data-i18n="hero_btn1">Demander une réparation</a>
       <a href="#boutique" class="btn btn-line" data-i18n="hero_btn3">🛒 Voir la boutique</a>
@@ -741,6 +783,34 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue-2);
   </div>
 </section>
 
+<section id="sur-mesure">
+  <div class="wrap">
+    <div class="head">
+      <div class="kicker" data-i18n="sm_kicker">Notre spécialité</div>
+      <h2 data-i18n="sm_title">Votre logiciel, votre site web : conçus pour vous</h2>
+      <p data-i18n="sm_text">Nous créons des outils adaptés à votre activité, de l'idée jusqu'à la mise en service, avec formation et suivi.</p>
+    </div>
+    <div class="sm-grid">
+      <div class="sm-card">
+        <div class="ico" aria-hidden="true">🧑‍💻</div>
+        <h3 data-i18n="sm1_t">Logiciels pro sur mesure</h3>
+        <p data-i18n="sm1_d">Gestion commerciale, comptabilité, cabinet médical, restaurant, école… Des applications Windows, web et mobile conçues pour votre façon de travailler.</p>
+        <ul><li data-i18n="sm1_a">Analyse de vos besoins</li><li data-i18n="sm1_b">Installation et formation de votre équipe</li><li data-i18n="sm1_c">Maintenance et mises à jour</li></ul>
+        <div class="sm-btns"><a class="btn" data-wa="sm1_wa" href="https://wa.me/261320236702" target="_blank" rel="noopener" data-i18n="sm_btn">💬 Devis par WhatsApp</a><a class="btn sm-mail" data-mail="sm1" href="mailto:contact@nicmada.com" data-i18n="sm_mail">✉️ Devis par e-mail</a></div>
+      </div>
+      <div class="sm-card">
+        <div class="ico" aria-hidden="true">🌐</div>
+        <h3 data-i18n="sm2_t">Sites web clé en main</h3>
+        <p data-i18n="sm2_d">Site vitrine, boutique en ligne, réservations : nous nous occupons de tout, du nom de domaine jusqu'à la mise en ligne.</p>
+        <ul><li data-i18n="sm2_a">Adapté aux téléphones</li><li data-i18n="sm2_b">Pensé pour être trouvé sur Google</li><li data-i18n="sm2_c">En français, en malgache et en anglais</li></ul>
+        <div class="sm-btns"><a class="btn" data-wa="sm2_wa" href="https://wa.me/261320236702" target="_blank" rel="noopener" data-i18n="sm_btn">💬 Devis par WhatsApp</a><a class="btn sm-mail" data-mail="sm2" href="mailto:contact@nicmada.com" data-i18n="sm_mail">✉️ Devis par e-mail</a></div>
+      </div>
+    </div>
+    <p class="sm-mailto"><span data-i18n="sm_or">Ou écrivez-nous directement :</span> <a href="mailto:contact@nicmada.com">contact@nicmada.com</a></p>
+    <p class="sm-ref"><span data-i18n="sm_ref">Nos réalisations :</span> <b>Phylocompta · Madmed · Toakantely · Transporteurs Diego-Suarez · nicmada.com</b></p>
+  </div>
+</section>
+
 <section id="boutique">
   <div class="wrap">
     <div class="head">
@@ -835,7 +905,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue-2);
     <div>
       <div class="kicker" data-i18n="ab_kicker">À propos</div>
       <h2 data-i18n="ab_title">L'expérience du terrain, au service du logiciel</h2>
-      <p data-i18n="ab_text">Depuis 2014, nous réparons des ordinateurs. Cette expérience nous a appris ce dont les entreprises locales ont vraiment besoin, et c'est ce qui guide la conception de chacun de nos logiciels.</p>
+      <p data-i18n="ab_text">Plus de 10 ans à réparer des ordinateurs. Cette expérience nous a appris ce dont les entreprises locales ont vraiment besoin, et c'est ce qui guide la conception de chacun de nos logiciels.</p>
       <ul class="checks">
         <li data-i18n="ab_1">Diagnostic honnête et prix annoncé à l'avance</li>
         <li data-i18n="ab_2">Logiciels en français et en malagasy</li>
@@ -998,11 +1068,16 @@ function renderBoutique(l){
 }
 
 const T = {
- fr:{sh_soft:"📤 Partager ce logiciel",sh_txt:"Logiciel gratuit à télécharger :",c1:"Ordinateurs portables",c2:"PC de bureau",c3:"Accessoires",c4:"Pièces & composants",c5:"Imprimantes",c6:"Réseau & Wi-Fi",
+ fr:{sm1_ms:"Demande de devis : logiciel professionnel sur mesure",sm2_ms:"Demande de devis : site web clé en main",sm_mb:"Bonjour,\n\nVoici mon projet :\n\n\nMon nom :\nMon téléphone :\n",sm1_wa:"Bonjour, je souhaite un devis pour un logiciel professionnel sur mesure.",sm2_wa:"Bonjour, je souhaite un devis pour un site web clé en main.",sh_soft:"📤 Partager ce logiciel",sh_txt:"Logiciel gratuit à télécharger :",c1:"Ordinateurs portables",c2:"PC de bureau",c3:"Accessoires",c4:"Pièces & composants",c5:"Imprimantes",c6:"Réseau & Wi-Fi",
   st_neuf:"Neuf",st_reco:"Reconditionné",st_comme_neuf:"Comme neuf",st_bonne_occasion:"Bonne occasion",st_seconde_main:"2ᵉ main",ph_prev:"Photo précédente",ph_next:"Photo suivante",ask_price:"Prix sur demande",order:"💬 Commander",
   wa_cat:"Bonjour, je cherche :",wa_prod:"Bonjour, je suis intéressé(e) par :",
   v_ok:"✓ vérifié",v_note:"Vente directe avec ce vendeur, vérifié par N.I.C Mada.",v_contact:"💬 Contacter le vendeur",v_call:"📞 Appeler le vendeur",v_msg:"Bonjour, j'ai vu sur nicmada.com :"},
- mg:{sh_soft:"📤 Zarao ity rindrambaiko ity",sh_txt:"Rindrambaiko azo alaina maimaim-poana :",
+ mg:{xb_t:"Ankino amin'ny manam-pahaizana ny tetikasanao",xb_1:"Rindrambaiko matihanina natao manokana",xb_2:"Tranonkala vita tanteraka",xb_cta:"Tombam-bidy maimaim-poana →",
+  sm_kicker:"Ny maha-izy anay",sm_title:"Ny rindrambaikonao, ny tranonkalanao : natao ho anao",sm_text:"Mamorona fitaovana mifanaraka amin'ny asanao izahay, hatramin'ny hevitra ka hatramin'ny fampiasana, miaraka amin'ny fiofanana sy fanaraha-maso.",
+  sm1_t:"Rindrambaiko matihanina natao manokana",sm1_d:"Fitantanana varotra, kaonty, toeram-pitsaboana, trano fisakafoanana, sekoly… Rindrambaiko Windows, web ary finday natao araka ny fomba fiasanao.",sm1_a:"Famakafakana ny filanao",sm1_b:"Fametrahana sy fampiofanana ny ekipanao",sm1_c:"Fikojakojana sy fanavaozana",
+  sm2_t:"Tranonkala vita tanteraka",sm2_d:"Tranonkala fampahafantarana, fivarotana an-tserasera, famandrihana : izahay no mikarakara ny zavatra rehetra, hatramin'ny anarana sehatra ka hatramin'ny famoahana azy.",sm2_a:"Mifanaraka amin'ny finday",sm2_b:"Natao mba ho hita ao amin'ny Google",sm2_c:"Amin'ny teny frantsay, malagasy ary anglisy",
+  sm_btn:"💬 Tombam-bidy amin'ny WhatsApp",sm_mail:"✉️ Tombam-bidy amin'ny mailaka",sm_or:"Na manorata mivantana aminay :",sm1_ms:"Fangatahana tombam-bidy : rindrambaiko matihanina natao manokana",sm2_ms:"Fangatahana tombam-bidy : tranonkala vita tanteraka",sm_mb:"Salama,\n\nIty ny tetikasako :\n\n\nNy anarako :\nNy findaiko :\n",sm_ref:"Ireo vitanay :",sm1_wa:"Salama, mila tombam-bidy ho an'ny rindrambaiko matihanina natao manokana aho.",sm2_wa:"Salama, mila tombam-bidy ho an'ny tranonkala vita tanteraka aho.",
+  sh_soft:"📤 Zarao ity rindrambaiko ity",sh_txt:"Rindrambaiko azo alaina maimaim-poana :",
   nav_shop:"Fivarotana",acct:"Hiditra / Hisoratra",s4_link:"Hisoratra anarana amin'ny fiofanana →",brand_act:"Informatika · Herinaratra · Fitsaboana · Mekanika",ft_links:"Rohy haingana",legal:"Fanamarihana ara-dalàna & tsiambaratelo",skip:"Mankany amin'ny votoaty",slogan:"« Ny traikefa no mitsara ny teoria ! »",hero_btn3:"🛒 Jereo ny fivarotana",share_btn:"📤 Hizara",share_site:"📤 Hizara ny tranonkala",
   tg1:"💻 Informatika",tg2:"⚡ Herinaratra & angovo",tg3:"🩺 Fitaovana ara-pitsaboana",tg4:"🚗 Mekanika fiara",hero_tag:"💻\u00a0Informatika\u00a0· ⚡\u00a0Herinaratra\u00a0&\u00a0angovo\u00a0· 🩺\u00a0Fitaovana\u00a0ara-pitsaboana\u00a0· 🚗\u00a0Mekanika\u00a0fiara",
   sh_kicker:"Fivarotana informatika",sh_title:"Solosaina sy fitaovana, notsapain'ny teknisianina",
@@ -1013,7 +1088,7 @@ const T = {
   wa_cat:"Salama, mitady :",wa_prod:"Salama, liana amin'ity aho :",v_ok:"✓ voamarina",v_note:"Mivantana amin'ity mpivarotra ity ny varotra, voamarin'ny N.I.C Mada.",v_contact:"💬 Hifandray amin'ny mpivarotra",v_call:"📞 Hiantso ny mpivarotra",v_msg:"Salama, hitako tao amin'ny nicmada.com :",f_o6:"Fividianana solosaina / fitaovana",
   nav_services:"Tolotra",nav_soft:"Rindrambaiko sy fampidinana",nav_about:"Momba anay",nav_contact:"Fifandraisana",
   hero_title:"Ny traikefa no mitsara <em>ny teoria !</em>",
-  hero_text:"Fivarotana sy fanamboarana solosaina nanomboka tamin'ny 2014, rindrambaiko matihanina ary fiofanana. Fametrahana herinaratra amin'ny trano, groupe électrogène, fikojakojana fitaovana ara-pitsaboana ary mekanika fiara.",
+  hero_text:"Traikefa mihoatra ny 10 taona amin'ny fivarotana sy fanamboarana solosaina, rindrambaiko matihanina ary fiofanana. Fametrahana herinaratra amin'ny trano, groupe électrogène, fikojakojana fitaovana ara-pitsaboana ary mekanika fiara.",
   art_rep:"🔧 Fanamboarana",art_dev:"💻 Famoronana",art_for:"🎓 Fiofanana",f_o5:"Fiofanana",f_o7:"Fametrahana herinaratra",f_o9:"Groupe électrogène",f_o10:"Mekanika fiara",g1:"💻 Informatika",g2:"⚡ Herinaratra, angovo, fitaovana ara-pitsaboana & mekanika",
   s9_t:"Groupe électrogène",s9_d:"Fametrahana, fikojakojana mialoha ary fanamboarana : fanovana menaka (vidange), filtres, fanamboarana motera, alternateur, mpandrindra tension (AVR), inverseur de source tanana na mandeha ho azy (ATS) ary tabilao fanaraha-maso.",
   s10_t:"Mekanika fiara",s10_d:"Fikojakojana sy fanamboarana fiara : vidange, frein, embrayage, suspension, distribution ary fitiliana motera.",f_o8:"Fikojakojana fitaovana ara-pitsaboana",
@@ -1036,7 +1111,7 @@ const T = {
   p_transp:"Rindrambaiko finday hitadiavana sy hifandraisana amin'ireo mpitatitra any Antsiranana.",
   p_toak:"Fitantanana bar sy trano fisakafoanana, mora ampiasaina ho an'ny mpiasa : baiko, latabatra, kesy, tahiry, mpanjifa sy fahatokiana, famandrihana ary tatitra.",
   ab_kicker:"Momba anay",ab_title:"Traikefa eny an-tany, ho an'ny rindrambaiko",
-  ab_text:"Nanomboka tamin'ny 2014 izahay no manamboatra solosaina. Io traikefa io no nampianatra anay ny tena ilain'ny orinasa eto an-toerana, ary izany no mitarika ny famoronana ny rindrambaikonay tsirairay.",
+  ab_text:"Mihoatra ny 10 taona izahay no manamboatra solosaina. Io traikefa io no nampianatra anay ny tena ilain'ny orinasa eto an-toerana, ary izany no mitarika ny famoronana ny rindrambaikonay tsirairay.",
   ab_1:"Fitiliana marina sy vidiny ambara mialoha",ab_2:"Rindrambaiko amin'ny teny frantsay sy malagasy",
   ab_3:"Mandeha na tsy misy internet aza",ab_4:"Fanampiana mivantana avy amin'ny mpamorona",
   ab_panel:"nanomboka teo : fanamboarana, fametrahana ary torohevitra. Solosaina an-jatony no naverina niasa.",
@@ -1048,7 +1123,12 @@ const T = {
   f_send:"Alefa amin'ny WhatsApp",f_mail:"Alefa amin'ny mailaka",f_note:"Misokatra ao amin'ny WhatsApp na amin'ny mailakao ny hafatrao, vonona halefa.",
   foot:"Informatika · Herinaratra & groupe électrogène · Fitaovana ara-pitsaboana · Mekanika fiara"
  },
- en:{sh_soft:"📤 Share this software",sh_txt:"Free software to download:",
+ en:{xb_t:"Trust your projects to the experts",xb_1:"Custom professional software",xb_2:"Turnkey websites",xb_cta:"Free quote →",
+  sm_kicker:"Our specialty",sm_title:"Your software, your website: built for you",sm_text:"We build tools that fit your business, from the first idea to go-live, with training and follow-up.",
+  sm1_t:"Custom professional software",sm1_d:"Sales management, accounting, medical practice, restaurant, school… Windows, web and mobile applications designed around the way you work.",sm1_a:"Analysis of your needs",sm1_b:"Installation and training for your team",sm1_c:"Maintenance and updates",
+  sm2_t:"Turnkey websites",sm2_d:"Showcase site, online shop, bookings: we take care of everything, from the domain name to going live.",sm2_a:"Mobile-friendly",sm2_b:"Built to be found on Google",sm2_c:"In French, Malagasy and English",
+  sm_btn:"💬 Quote via WhatsApp",sm_mail:"✉️ Quote by email",sm_or:"Or write to us directly:",sm1_ms:"Quote request: custom professional software",sm2_ms:"Quote request: turnkey website",sm_mb:"Hello,\n\nHere is my project:\n\n\nMy name:\nMy phone:\n",sm_ref:"Our work:",sm1_wa:"Hello, I would like a quote for custom professional software.",sm2_wa:"Hello, I would like a quote for a turnkey website.",
+  sh_soft:"📤 Share this software",sh_txt:"Free software to download:",
   nav_shop:"Shop",acct:"Sign in / Sign up",s4_link:"Sign up for a training →",brand_act:"IT · Electrical · Biomedical · Mechanics",ft_links:"Quick links",legal:"Legal notice & privacy",skip:"Skip to content",slogan:"« Experience judges theory! »",hero_btn3:"🛒 Visit the shop",share_btn:"📤 Share",share_site:"📤 Share this site",
   tg1:"💻 IT",tg2:"⚡ Electrical & power",tg3:"🩺 Biomedical",tg4:"🚗 Auto mechanics",hero_tag:"💻\u00a0IT\u00a0· ⚡\u00a0Electrical\u00a0&\u00a0power\u00a0· 🩺\u00a0Biomedical\u00a0· 🚗\u00a0Auto\u00a0mechanics",
   sh_kicker:"IT shop",sh_title:"Computers and hardware, tested by a technician",
@@ -1059,7 +1139,7 @@ const T = {
   wa_cat:"Hello, I'm looking for:",wa_prod:"Hello, I'm interested in:",f_o6:"Buy a computer / hardware",
   nav_services:"Services",nav_soft:"Software & downloads",nav_about:"About",nav_contact:"Contact",
   hero_title:"Experience <em>judges theory!</em>",
-  hero_text:"Computer sales and repair since 2014, professional software and training. Building electrical installation, generator sets, biomedical maintenance and automotive mechanics.",
+  hero_text:"Over 10 years of experience in computer sales and repair, professional software and training. Building electrical installation, generator sets, biomedical maintenance and automotive mechanics.",
   art_rep:"🔧 Repair",art_dev:"💻 Development",art_for:"🎓 Training",f_o5:"Training",f_o7:"Electrical installation",f_o9:"Generator set",f_o10:"Automotive mechanics",g1:"💻 IT",g2:"⚡ Electrical, power, biomedical & mechanics",
   s9_t:"Generator sets",s9_d:"Installation, preventive maintenance and repair: oil change, filters, engine overhaul, alternator, automatic voltage regulator (AVR), manual or automatic transfer switch (ATS) and control panel.",
   s10_t:"Automotive mechanics",s10_d:"Vehicle servicing and repair: oil change, brakes, clutch, suspension, timing and engine diagnostics.",f_o8:"Biomedical maintenance",
@@ -1082,7 +1162,7 @@ const T = {
   p_transp:"Mobile app to find and contact transport providers in Diego-Suarez.",
   p_toak:"Bar and restaurant management, simple for staff: orders, tables, till, stock, customers and loyalty, bookings and reports.",
   ab_kicker:"About",ab_title:"Field experience, put into software",
-  ab_text:"We have been repairing computers since 2014. That experience taught us what local businesses really need, and it guides the design of every piece of software we build.",
+  ab_text:"Over 10 years of repairing computers. That experience taught us what local businesses really need, and it guides the design of every piece of software we build.",
   ab_1:"Honest diagnosis and upfront pricing",ab_2:"Software in French and Malagasy",
   ab_3:"Works offline, even with a limited connection",ab_4:"Direct support from the developer",
   ab_panel:"since then: repairing, installing and advising. Hundreds of computers brought back to life.",
@@ -1109,6 +1189,9 @@ function setLang(l){
   document.querySelectorAll("[data-i18n-html]").forEach(el=>{const v=T[l][el.dataset.i18nHtml]; if(v) el.innerHTML=v;});
   document.querySelectorAll(".lang button").forEach(b=>{const on=b.dataset.lang===l;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);});
   renderBoutique(l);
+  document.querySelectorAll("[data-wa]").forEach(a=>a.href=wa(T[l][a.dataset.wa]||T.fr[a.dataset.wa]));
+  const tt=k=>T[l][k]||T.fr[k];
+  document.querySelectorAll("[data-mail]").forEach(a=>a.href="mailto:contact@nicmada.com?subject="+encodeURIComponent(tt(a.dataset.mail+"_ms"))+"&body="+encodeURIComponent(tt("sm_mb")));
 }
 document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{
   const l=b.dataset.lang; try{localStorage.setItem("lang",l)}catch(e){}
