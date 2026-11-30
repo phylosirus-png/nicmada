@@ -330,7 +330,7 @@ h1,h2,h3,.btn,.stat b,.panel b,.cat,.price,.kicker,.tag{font-family:var(--brand)
 .hero{padding:0;background:linear-gradient(135deg,#0f2a78 0%,#1a3aa0 60%,#2348c4 100%);color:#fff;position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23e8b02a' stroke-width='1.5'%3E%3Cpath d='M0 40h40l20 20h50M110 60v40l20 20h30M20 160v-40l20-20h30M70 100h20M80 0v20l-20 20M160 20h-30l-10 10'/%3E%3C/g%3E%3Cg fill='%23e8b02a'%3E%3Ccircle cx='110' cy='60' r='4'/%3E%3Ccircle cx='70' cy='100' r='4'/%3E%3Ccircle cx='60' cy='40' r='3'/%3E%3Ccircle cx='130' cy='120' r='3'/%3E%3Ccircle cx='120' cy='30' r='3'/%3E%3C/g%3E%3C/svg%3E")}
 .hero::after{content:"";position:absolute;right:-140px;top:-140px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(232,176,42,.28),transparent 70%)}
-.hero .wrap{padding-top:36px;padding-bottom:60px;position:relative;z-index:1;display:grid;grid-template-columns:1fr 1.05fr;gap:36px;align-items:start}
+.hero .wrap{padding-top:36px;padding-bottom:40px;position:relative;z-index:1;display:grid;grid-template-columns:1fr 1.05fr;gap:36px;align-items:start}
 .hero-text{padding-top:28px}
 .hero-mark{position:absolute;left:-90px;bottom:-120px;width:520px;opacity:.07;pointer-events:none;z-index:0}
 .hero-art{width:100%;height:auto;filter:drop-shadow(0 24px 40px rgba(0,0,0,.35))}
@@ -622,6 +622,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue-2);
 #sur-mesure{background:radial-gradient(700px 360px at 90% 0,rgba(232,176,42,.22),transparent 60%),linear-gradient(160deg,#0a1d58,#16389c 60%,#1f47b8);color:#fff}
 #sur-mesure .kicker{color:#ffd76a;background:rgba(255,255,255,.08);border-color:rgba(255,215,106,.35)}
 #sur-mesure h2{color:#fff}#sur-mesure .head p{color:#d6e0ff}
+#sur-mesure{padding-top:52px}@media (max-width:820px){#sur-mesure{padding-top:40px}}
 .sm-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 @media (max-width:820px){.sm-grid{grid-template-columns:1fr}}
 .sm-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:30px 28px;display:flex;flex-direction:column;gap:14px;backdrop-filter:blur(4px)}
