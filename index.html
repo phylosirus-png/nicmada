@@ -601,6 +601,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue-2);
 .xbar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,#ffd76a,#fff4c2,#ffd76a,transparent);background-size:50% 100%;background-repeat:no-repeat;animation:xbLine 3s linear infinite}
 .xbar-in{display:flex;align-items:center;justify-content:center;gap:12px 30px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
 .xb-txt{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+@media (min-width:1280px){.xbar-in{max-width:1280px;gap:12px 22px}.xb-txt{flex-direction:row;align-items:center;gap:20px}.xb-rot{font-size:17.5px}.xb-rot>span::before{content:"▸ "}}
 .xb-spark{color:#ffd76a;font-size:24px;animation:xbTwinkle 1.6s ease-in-out infinite}
 .xb-title{font-family:"Elephant","Georgia",serif;font-weight:400;font-size:27px;letter-spacing:.2px;background:linear-gradient(90deg,#ffd76a,#fff6d0,#f2b630,#fff6d0,#ffd76a);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:xbShine 3s linear infinite;white-space:nowrap}
 .xb-rot{position:relative;display:inline-grid;font-family:"Elephant","Georgia",serif;font-weight:400;font-size:19px;color:#eef3ff;text-align:left}
