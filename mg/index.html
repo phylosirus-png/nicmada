@@ -599,23 +599,24 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue-2);
 .xbar{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(90deg,#06123d,#0d2a86 50%,#06123d);color:#fff;border-bottom:1px solid rgba(255,215,106,.35)}
 .xbar::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,230,150,.28) 48%,rgba(255,255,255,.45) 50%,rgba(255,230,150,.28) 52%,transparent 70%);transform:translateX(-100%);animation:xbSweep 4.5s ease-in-out infinite}
 .xbar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,#ffd76a,#fff4c2,#ffd76a,transparent);background-size:50% 100%;background-repeat:no-repeat;animation:xbLine 3s linear infinite}
-.xbar-in{display:flex;align-items:center;justify-content:center;gap:18px;min-height:52px;padding-top:6px;padding-bottom:6px;flex-wrap:wrap}
-.xb-spark{color:#ffd76a;font-size:18px;animation:xbTwinkle 1.6s ease-in-out infinite}
-.xb-title{font-family:var(--brand);font-size:19px;letter-spacing:.3px;background:linear-gradient(90deg,#ffd76a,#fff6d0,#f2b630,#fff6d0,#ffd76a);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:xbShine 3s linear infinite;white-space:nowrap}
-.xb-rot{position:relative;display:inline-grid;font-weight:700;font-size:15.5px;color:#e6edff;min-width:300px;text-align:left}
-.xb-rot>span{grid-area:1/1;white-space:nowrap;opacity:0;transform:translateY(70%);animation:xbRot 7s infinite}
-.xb-rot>span:nth-child(2){animation-delay:3.5s}
+.xbar-in{display:flex;align-items:center;justify-content:center;gap:12px 22px;min-height:68px;padding-top:9px;padding-bottom:9px;flex-wrap:wrap}
+.xb-spark{color:#ffd76a;font-size:24px;animation:xbTwinkle 1.6s ease-in-out infinite}
+.xb-title{font-family:var(--brand);font-size:25px;letter-spacing:.3px;background:linear-gradient(90deg,#ffd76a,#fff6d0,#f2b630,#fff6d0,#ffd76a);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:xbShine 3s linear infinite;white-space:nowrap}
+.xb-rot{position:relative;display:inline-grid;font-weight:700;font-size:18px;color:#eef3ff;min-width:455px;text-align:left}
+.xb-rot>span{grid-area:1/1;white-space:nowrap;opacity:0;transform:translateY(70%);animation:xbRot 10.5s infinite}
+.xb-rot>span:nth-child(2){animation-delay:3.5s}.xb-rot>span:nth-child(3){animation-delay:7s}
 .xb-rot>span::before{content:"▸ ";color:#ffd76a}
-.xb-cta{position:relative;background:linear-gradient(135deg,#ffd76a,#e8a91c);color:#0b1f5e;font-weight:800;font-size:14.5px;text-decoration:none;padding:7px 18px;border-radius:999px;white-space:nowrap;animation:xbPulse 1.6s ease-out infinite}
+.xb-cta{position:relative;background:linear-gradient(135deg,#ffd76a,#e8a91c);color:#0b1f5e;font-weight:800;font-size:16.5px;text-decoration:none;padding:10px 20px;border-radius:999px;white-space:nowrap;animation:xbPulse 1.6s ease-out infinite}
 .xb-cta:hover{filter:brightness(1.08)}
 @keyframes xbSweep{0%{transform:translateX(-100%)}55%,100%{transform:translateX(100%)}}
 @keyframes xbLine{from{background-position:-50% 0}to{background-position:150% 0}}
 @keyframes xbTwinkle{0%,100%{opacity:1;transform:scale(1) rotate(0)}50%{opacity:.35;transform:scale(.7) rotate(45deg)}}
 @keyframes xbShine{to{background-position:-200% 0}}
-@keyframes xbRot{0%{opacity:0;transform:translateY(70%)}6%,44%{opacity:1;transform:none}50%,100%{opacity:0;transform:translateY(-70%)}}
+@keyframes xbRot{0%{opacity:0;transform:translateY(70%)}4%,29%{opacity:1;transform:none}33%,100%{opacity:0;transform:translateY(-70%)}}
 @keyframes xbPulse{0%{box-shadow:0 0 0 0 rgba(255,215,106,.75)}70%{box-shadow:0 0 0 12px rgba(255,215,106,0)}100%{box-shadow:0 0 0 0 rgba(255,215,106,0)}}
-@media (max-width:720px){.xbar-in{gap:6px 12px;min-height:0;padding-top:9px;padding-bottom:10px}.xb-spark{display:none}.xb-title{font-size:16.5px;width:100%;text-align:center;white-space:normal}.xb-rot>span{white-space:normal}.xb-rot{min-width:0;font-size:13.5px;text-align:center;justify-items:center}.xb-cta{font-size:13px;padding:5px 14px}}
-@media (prefers-reduced-motion:reduce){.xbar::before,.xbar::after,.xb-spark,.xb-title,.xb-cta{animation:none}.xb-rot>span{animation:none;opacity:1;transform:none;position:static}.xb-rot{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}}
+@media (max-width:1180px){.xb-rot{min-width:0;flex:1 1 100%;justify-items:center;text-align:center}}
+@media (max-width:720px){.xbar-in{gap:8px 12px;min-height:0;padding-top:12px;padding-bottom:13px}.xb-spark{display:none}.xb-title{font-size:21px;width:100%;text-align:center;white-space:normal}.xb-rot>span{white-space:normal}.xb-rot{font-size:15.5px}.xb-cta{font-size:15px;padding:8px 18px}}
+@media (prefers-reduced-motion:reduce){.xbar::before,.xbar::after,.xb-spark,.xb-title,.xb-cta{animation:none}.xb-rot>span{animation:none;opacity:1;transform:none;position:static}.xb-rot>span:nth-child(3){display:none}.xb-rot{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}}
 /* ---------- Section « sur mesure » ---------- */
 #sur-mesure{background:radial-gradient(700px 360px at 90% 0,rgba(232,176,42,.22),transparent 60%),linear-gradient(160deg,#0a1d58,#16389c 60%,#1f47b8);color:#fff}
 #sur-mesure .kicker{color:#ffd76a;background:rgba(255,255,255,.08);border-color:rgba(255,215,106,.35)}
@@ -628,7 +629,22 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue-2);
 .sm-card ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;color:#fff;font-weight:600}
 .sm-card li::before{content:"✔";color:#ffd76a;margin-right:9px}
 .sm-btns{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap}.sm-card .btn{background:#1fa855;color:#fff}.sm-card .sm-mail{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55)}.sm-card .sm-mail:hover{background:rgba(255,255,255,.12)}
-.sm-mailto{margin-top:26px;text-align:center;color:#d6e0ff;font-size:16px}.sm-mailto a{color:#ffd76a;font-weight:800}.sm-ref{margin-top:10px;color:#c8d4ff;font-size:15px;text-align:center}.sm-ref b{color:#ffd76a}
+.sm-mailto{margin-top:26px;text-align:center;color:#d6e0ff;font-size:16px}.sm-mailto .sm-link{background:none;border:0;padding:0;font:inherit;color:#ffd76a;font-weight:800;text-decoration:underline;cursor:pointer}
+/* ---------- Fenêtre de devis ---------- */
+#devis-dlg{margin:auto;inset:0;position:fixed;overflow:auto;border:0;border-radius:22px;padding:0;width:min(560px,94vw);max-height:92vh;box-shadow:0 30px 80px rgba(6,18,61,.45);color:var(--ink,#0c1633)}
+#devis-dlg::backdrop{background:rgba(6,18,61,.6);backdrop-filter:blur(3px)}
+.dv-head{background:linear-gradient(135deg,#0a1d58,#1f47b8);color:#fff;padding:22px 26px 18px;position:relative}
+.dv-head h3{margin:0;font-family:var(--brand);font-size:24px;color:#fff}.dv-head p{margin:6px 0 0;color:#d6e0ff;font-size:14.5px}
+.dv-x{position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:10px;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:20px;cursor:pointer}
+#devis-f{padding:20px 26px 24px;display:grid;gap:12px;background:#fff;border:0;box-shadow:none;border-radius:0}#devis-f::before{display:none}
+#devis-f label{font-weight:700;font-size:14px;margin-bottom:-6px}
+#devis-f input,#devis-f select,#devis-f textarea{width:100%;font:inherit;font-size:15.5px;padding:11px 13px;border-radius:11px;border:1.5px solid #d9e0f0;background:#f7f9fe}
+#devis-f textarea{min-height:120px;resize:vertical}
+#devis-f .dv-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:520px){#devis-f .dv-2{grid-template-columns:1fr}}
+#devis-f .dv-send{margin-top:4px;background:linear-gradient(135deg,#f5c75a,#e3a51c);color:#0b1f5e;font-weight:800;font-size:16.5px;border:0;border-radius:13px;padding:14px;cursor:pointer}
+#devis-f .dv-send:disabled{opacity:.6;cursor:wait}
+.dv-msg{border-radius:11px;padding:11px 13px;font-size:14.5px;font-weight:600}.dv-msg.ok{background:#e7f8ee;color:#136c3a}.dv-msg.err{background:#fdecec;color:#a21b1b}
+.dv-hp{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}.sm-ref{margin-top:10px;color:#c8d4ff;font-size:15px;text-align:center}.sm-ref b{color:#ffd76a}
 </style>
 </head>
 <body>
@@ -659,9 +675,9 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue-2);
 <div class="xbar" role="complementary" aria-label="Logiciels sur mesure et sites web">
   <div class="wrap xbar-in">
     <span class="xb-spark" aria-hidden="true">✦</span>
-    <b class="xb-title" data-i18n="xb_t">Confiez vos projets aux experts</b>
-    <span class="xb-rot"><span data-i18n="xb_1">Logiciels professionnels sur mesure</span><span data-i18n="xb_2">Sites web clé en main</span></span>
-    <a class="xb-cta" href="#sur-mesure" data-i18n="xb_cta">Devis gratuit →</a>
+    <b class="xb-title" data-i18n="xb_t">Vos idées méritent des experts</b>
+    <span class="xb-rot"><span data-i18n="xb_1">Logiciels pro sur mesure, pensés pour votre métier</span><span data-i18n="xb_2">Sites web clé en main qui attirent des clients</span><span data-i18n="xb_3">De l'idée à la mise en ligne, on s'occupe de tout</span></span>
+    <a class="xb-cta" href="#sur-mesure" data-i18n="xb_cta">Parlons de votre projet →</a>
   </div>
 </div>
 
@@ -796,17 +812,17 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue-2);
         <h3 data-i18n="sm1_t">Logiciels pro sur mesure</h3>
         <p data-i18n="sm1_d">Gestion commerciale, comptabilité, cabinet médical, restaurant, école… Des applications Windows, web et mobile conçues pour votre façon de travailler.</p>
         <ul><li data-i18n="sm1_a">Analyse de vos besoins</li><li data-i18n="sm1_b">Installation et formation de votre équipe</li><li data-i18n="sm1_c">Maintenance et mises à jour</li></ul>
-        <div class="sm-btns"><a class="btn" data-wa="sm1_wa" href="https://wa.me/261320236702" target="_blank" rel="noopener" data-i18n="sm_btn">💬 Devis par WhatsApp</a><a class="btn sm-mail" data-mail="sm1" href="mailto:contact@nicmada.com" data-i18n="sm_mail">✉️ Devis par e-mail</a></div>
+        <div class="sm-btns"><a class="btn" data-wa="sm1_wa" href="https://wa.me/261320236702" target="_blank" rel="noopener" data-i18n="sm_btn">💬 Devis par WhatsApp</a><button type="button" class="btn sm-mail" data-devis="logiciel" data-i18n="sm_mail">✉️ Devis par e-mail</button></div>
       </div>
       <div class="sm-card">
         <div class="ico" aria-hidden="true">🌐</div>
         <h3 data-i18n="sm2_t">Sites web clé en main</h3>
         <p data-i18n="sm2_d">Site vitrine, boutique en ligne, réservations : nous nous occupons de tout, du nom de domaine jusqu'à la mise en ligne.</p>
         <ul><li data-i18n="sm2_a">Adapté aux téléphones</li><li data-i18n="sm2_b">Pensé pour être trouvé sur Google</li><li data-i18n="sm2_c">En français, en malgache et en anglais</li></ul>
-        <div class="sm-btns"><a class="btn" data-wa="sm2_wa" href="https://wa.me/261320236702" target="_blank" rel="noopener" data-i18n="sm_btn">💬 Devis par WhatsApp</a><a class="btn sm-mail" data-mail="sm2" href="mailto:contact@nicmada.com" data-i18n="sm_mail">✉️ Devis par e-mail</a></div>
+        <div class="sm-btns"><a class="btn" data-wa="sm2_wa" href="https://wa.me/261320236702" target="_blank" rel="noopener" data-i18n="sm_btn">💬 Devis par WhatsApp</a><button type="button" class="btn sm-mail" data-devis="site" data-i18n="sm_mail">✉️ Devis par e-mail</button></div>
       </div>
     </div>
-    <p class="sm-mailto"><span data-i18n="sm_or">Ou écrivez-nous directement :</span> <a href="mailto:contact@nicmada.com">contact@nicmada.com</a></p>
+    <p class="sm-mailto"><span data-i18n="sm_or">Ou écrivez-nous directement :</span> <button type="button" class="sm-link" data-devis="autre">contact@nicmada.com</button></p>
     <p class="sm-ref"><span data-i18n="sm_ref">Nos réalisations :</span> <b>Phylocompta · Madmed · Toakantely · Transporteurs Diego-Suarez · nicmada.com</b></p>
   </div>
 </section>
@@ -964,6 +980,20 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue-2);
 </section>
 </main>
 
+<dialog id="devis-dlg" aria-labelledby="dv-t">
+  <div class="dv-head"><h3 id="dv-t" data-i18n="dv_t">Demande de devis gratuit</h3><p data-i18n="dv_s">Décrivez votre projet : nous vous répondons par e-mail ou par téléphone.</p><button type="button" class="dv-x" aria-label="Fermer">×</button></div>
+  <form id="devis-f" novalidate>
+    <label for="dv-type" data-i18n="dv_type">Votre projet</label>
+    <select id="dv-type"><option value="logiciel" data-i18n="dv_o1">Logiciel professionnel sur mesure</option><option value="site" data-i18n="dv_o2">Site web clé en main</option><option value="autre" data-i18n="dv_o3">Autre demande</option></select>
+    <div class="dv-2"><div style="display:grid;gap:12px"><label for="dv-nom" data-i18n="dv_nom">Nom ou entreprise</label><input id="dv-nom" maxlength="120" autocomplete="name" required></div>
+      <div style="display:grid;gap:12px"><label for="dv-tel" data-i18n="dv_tel">Téléphone (facultatif)</label><input id="dv-tel" maxlength="40" inputmode="tel" autocomplete="tel"></div></div>
+    <label for="dv-email" data-i18n="dv_email">Votre adresse e-mail</label><input id="dv-email" type="email" maxlength="160" autocomplete="email" required>
+    <label for="dv-msg" data-i18n="dv_msg">Votre besoin</label><textarea id="dv-msg" maxlength="4000" required data-i18n-ph="dv_ph" placeholder="Ex. : un logiciel de facturation et de stock pour mon magasin, utilisable par 3 personnes…"></textarea>
+    <div class="dv-hp" aria-hidden="true"><label for="dv-site">Site</label><input id="dv-site" tabindex="-1" autocomplete="off"></div>
+    <div id="dv-m" role="status"></div>
+    <button type="submit" class="dv-send" data-i18n="dv_send">Envoyer ma demande</button>
+  </form>
+</dialog>
 <footer>
   <div class="wrap">
     <div class="fgrid">
@@ -1068,11 +1098,11 @@ function renderBoutique(l){
 }
 
 const T = {
- fr:{sm1_ms:"Demande de devis : logiciel professionnel sur mesure",sm2_ms:"Demande de devis : site web clé en main",sm_mb:"Bonjour,\n\nVoici mon projet :\n\n\nMon nom :\nMon téléphone :\n",sm1_wa:"Bonjour, je souhaite un devis pour un logiciel professionnel sur mesure.",sm2_wa:"Bonjour, je souhaite un devis pour un site web clé en main.",sh_soft:"📤 Partager ce logiciel",sh_txt:"Logiciel gratuit à télécharger :",c1:"Ordinateurs portables",c2:"PC de bureau",c3:"Accessoires",c4:"Pièces & composants",c5:"Imprimantes",c6:"Réseau & Wi-Fi",
+ fr:{dv_ok:"✅ Merci ! Votre demande est bien envoyée. Nous vous répondons rapidement.",dv_e_champs:"Indiquez votre nom et décrivez votre besoin (10 caractères au moins).",dv_e_email:"Vérifiez votre adresse e-mail.",dv_e_trop:"Trop de demandes envoyées. Réessayez dans une heure ou écrivez-nous sur WhatsApp.",dv_e:"Envoi impossible pour le moment. Réessayez ou contactez-nous sur WhatsApp au 032 02 367 02.",dv_wait:"Envoi en cours…",dv_ph:"Ex. : un logiciel de facturation et de stock pour mon magasin, utilisable par 3 personnes…",sm1_wa:"Bonjour, je souhaite un devis pour un logiciel professionnel sur mesure.",sm2_wa:"Bonjour, je souhaite un devis pour un site web clé en main.",sh_soft:"📤 Partager ce logiciel",sh_txt:"Logiciel gratuit à télécharger :",c1:"Ordinateurs portables",c2:"PC de bureau",c3:"Accessoires",c4:"Pièces & composants",c5:"Imprimantes",c6:"Réseau & Wi-Fi",
   st_neuf:"Neuf",st_reco:"Reconditionné",st_comme_neuf:"Comme neuf",st_bonne_occasion:"Bonne occasion",st_seconde_main:"2ᵉ main",ph_prev:"Photo précédente",ph_next:"Photo suivante",ask_price:"Prix sur demande",order:"💬 Commander",
   wa_cat:"Bonjour, je cherche :",wa_prod:"Bonjour, je suis intéressé(e) par :",
   v_ok:"✓ vérifié",v_note:"Vente directe avec ce vendeur, vérifié par N.I.C Mada.",v_contact:"💬 Contacter le vendeur",v_call:"📞 Appeler le vendeur",v_msg:"Bonjour, j'ai vu sur nicmada.com :"},
- mg:{xb_t:"Ankino amin'ny manam-pahaizana ny tetikasanao",xb_1:"Rindrambaiko matihanina natao manokana",xb_2:"Tranonkala vita tanteraka",xb_cta:"Tombam-bidy maimaim-poana →",
+ mg:{xb_t:"Mendrika manam-pahaizana ny hevitrao",xb_1:"Rindrambaiko matihanina natao manokana ho an'ny asanao",xb_2:"Tranonkala vita tanteraka mahasarika mpanjifa vaovao",xb_3:"Hatramin'ny hevitra ka hatramin'ny fampiasana, izahay no mikarakara",xb_cta:"Andao hiresaka ny tetikasanao →",dv_t:"Fangatahana tombam-bidy maimaim-poana",dv_s:"Lazao ny tetikasanao : hamaly anao amin'ny mailaka na amin'ny finday izahay.",dv_type:"Ny tetikasanao",dv_o1:"Rindrambaiko matihanina natao manokana",dv_o2:"Tranonkala vita tanteraka",dv_o3:"Fangatahana hafa",dv_nom:"Anarana na orinasa",dv_tel:"Finday (tsy voatery)",dv_email:"Ny adiresy mailakao",dv_msg:"Ny filanao",dv_ph:"Ohatra : rindrambaiko fanaovana faktiora sy fitantanana entana ho an'ny fivarotako, ampiasain'olona 3…",dv_send:"Alefaso ny fangatahako",dv_ok:"✅ Misaotra ! Voaray ny fangatahanao. Hamaly anao haingana izahay.",dv_e_champs:"Soraty ny anaranao ary hazavao ny filanao (marika 10 farafahakeliny).",dv_e_email:"Hamarino ny adiresy mailakao.",dv_e_trop:"Be loatra ny fangatahana nalefa. Andramo afaka adiny iray na soraty aminay amin'ny WhatsApp.",dv_e:"Tsy afaka mandefa amin'izao. Andramo indray na antsoy amin'ny WhatsApp 032 02 367 02 izahay.",dv_wait:"Eo am-pandefasana…",
   sm_kicker:"Ny maha-izy anay",sm_title:"Ny rindrambaikonao, ny tranonkalanao : natao ho anao",sm_text:"Mamorona fitaovana mifanaraka amin'ny asanao izahay, hatramin'ny hevitra ka hatramin'ny fampiasana, miaraka amin'ny fiofanana sy fanaraha-maso.",
   sm1_t:"Rindrambaiko matihanina natao manokana",sm1_d:"Fitantanana varotra, kaonty, toeram-pitsaboana, trano fisakafoanana, sekoly… Rindrambaiko Windows, web ary finday natao araka ny fomba fiasanao.",sm1_a:"Famakafakana ny filanao",sm1_b:"Fametrahana sy fampiofanana ny ekipanao",sm1_c:"Fikojakojana sy fanavaozana",
   sm2_t:"Tranonkala vita tanteraka",sm2_d:"Tranonkala fampahafantarana, fivarotana an-tserasera, famandrihana : izahay no mikarakara ny zavatra rehetra, hatramin'ny anarana sehatra ka hatramin'ny famoahana azy.",sm2_a:"Mifanaraka amin'ny finday",sm2_b:"Natao mba ho hita ao amin'ny Google",sm2_c:"Amin'ny teny frantsay, malagasy ary anglisy",
@@ -1123,7 +1153,7 @@ const T = {
   f_send:"Alefa amin'ny WhatsApp",f_mail:"Alefa amin'ny mailaka",f_note:"Misokatra ao amin'ny WhatsApp na amin'ny mailakao ny hafatrao, vonona halefa.",
   foot:"Informatika · Herinaratra & groupe électrogène · Fitaovana ara-pitsaboana · Mekanika fiara"
  },
- en:{xb_t:"Trust your projects to the experts",xb_1:"Custom professional software",xb_2:"Turnkey websites",xb_cta:"Free quote →",
+ en:{xb_t:"Your ideas deserve experts",xb_1:"Custom software, built around your business",xb_2:"Turnkey websites that bring in new customers",xb_3:"From idea to launch, we take care of everything",xb_cta:"Let's talk about your project →",dv_t:"Free quote request",dv_s:"Describe your project: we will reply by email or phone.",dv_type:"Your project",dv_o1:"Custom professional software",dv_o2:"Turnkey website",dv_o3:"Other request",dv_nom:"Name or company",dv_tel:"Phone (optional)",dv_email:"Your email address",dv_msg:"Your needs",dv_ph:"E.g. invoicing and stock software for my shop, used by 3 people…",dv_send:"Send my request",dv_ok:"✅ Thank you! Your request has been sent. We will get back to you shortly.",dv_e_champs:"Enter your name and describe your needs (at least 10 characters).",dv_e_email:"Please check your email address.",dv_e_trop:"Too many requests sent. Try again in an hour or message us on WhatsApp.",dv_e:"Unable to send right now. Try again or contact us on WhatsApp at +261 32 02 367 02.",dv_wait:"Sending…",
   sm_kicker:"Our specialty",sm_title:"Your software, your website: built for you",sm_text:"We build tools that fit your business, from the first idea to go-live, with training and follow-up.",
   sm1_t:"Custom professional software",sm1_d:"Sales management, accounting, medical practice, restaurant, school… Windows, web and mobile applications designed around the way you work.",sm1_a:"Analysis of your needs",sm1_b:"Installation and training for your team",sm1_c:"Maintenance and updates",
   sm2_t:"Turnkey websites",sm2_d:"Showcase site, online shop, bookings: we take care of everything, from the domain name to going live.",sm2_a:"Mobile-friendly",sm2_b:"Built to be found on Google",sm2_c:"In French, Malagasy and English",
@@ -1190,13 +1220,42 @@ function setLang(l){
   document.querySelectorAll(".lang button").forEach(b=>{const on=b.dataset.lang===l;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);});
   renderBoutique(l);
   document.querySelectorAll("[data-wa]").forEach(a=>a.href=wa(T[l][a.dataset.wa]||T.fr[a.dataset.wa]));
-  const tt=k=>T[l][k]||T.fr[k];
-  document.querySelectorAll("[data-mail]").forEach(a=>a.href="mailto:contact@nicmada.com?subject="+encodeURIComponent(tt(a.dataset.mail+"_ms"))+"&body="+encodeURIComponent(tt("sm_mb")));
+  document.querySelectorAll("[data-i18n-ph]").forEach(el=>{const v=T[l][el.dataset.i18nPh]||T.fr[el.dataset.i18nPh]; if(v) el.placeholder=v;});
 }
 document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{
   const l=b.dataset.lang; try{localStorage.setItem("lang",l)}catch(e){}
   if(l!==PAGE_LANG) location.href=URL_LANG[l]+location.hash;
 });
+/* ---------- Formulaire de devis (envoyé par le site, sans ouvrir la messagerie) ---------- */
+(function(){
+  const dlg=document.getElementById("devis-dlg"), f=document.getElementById("devis-f"), m=document.getElementById("dv-m");
+  const tx=k=>T[PAGE_LANG][k]||T.fr[k];
+  let ouvertLe=0;
+  const msg=(t,c)=>{m.className=t?"dv-msg "+c:"";m.textContent=t||"";};
+  document.querySelectorAll("[data-devis]").forEach(b=>b.addEventListener("click",()=>{
+    document.getElementById("dv-type").value=b.dataset.devis; msg(""); ouvertLe=Date.now();
+    if(dlg.showModal) dlg.showModal(); else dlg.setAttribute("open","");
+    setTimeout(()=>document.getElementById("dv-nom").focus(),60);
+  }));
+  dlg.querySelector(".dv-x").onclick=()=>dlg.close();
+  dlg.addEventListener("click",e=>{if(e.target===dlg) dlg.close();});
+  f.onsubmit=async e=>{
+    e.preventDefault();
+    const v=id=>document.getElementById(id).value.trim();
+    const d={type:v("dv-type"),nom:v("dv-nom"),telephone:v("dv-tel"),email:v("dv-email"),message:v("dv-msg"),site:v("dv-site"),langue:PAGE_LANG};
+    if(d.site||Date.now()-ouvertLe<2500){f.reset();return msg(tx("dv_ok"),"ok");}
+    if(d.nom.length<2||d.message.length<10) return msg(tx("dv_e_champs"),"err");
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) return msg(tx("dv_e_email"),"err");
+    const b=f.querySelector(".dv-send"); b.disabled=true; msg(tx("dv_wait"),"ok");
+    try{
+      const r=await fetch("https://pisjdbpfsxidagjnfxxm.supabase.co/functions/v1/devis",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)});
+      const j=await r.json().catch(()=>({}));
+      if(r.ok&&j.ok){f.reset();msg(tx("dv_ok"),"ok");}
+      else msg(tx(j.error==="email"?"dv_e_email":j.error==="champs"?"dv_e_champs":j.error==="trop"?"dv_e_trop":"dv_e"),"err");
+    }catch(x){msg(tx("dv_e"),"err");}
+    b.disabled=false;
+  };
+})();
 setLang(PAGE_LANG);
 
 // Menu mobile
