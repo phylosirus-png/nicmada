@@ -627,7 +627,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue-2);
 @media (max-width:820px){.sm-grid{grid-template-columns:1fr}}
 .sm-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:30px 28px;display:flex;flex-direction:column;gap:14px;backdrop-filter:blur(4px)}
 .sm-card .ico{font-size:34px;width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,#f5c75a,#e3a51c);box-shadow:0 10px 24px rgba(227,165,28,.35)}
-.sm-card h3{font-size:23px;color:#fff;margin:0}.sm-card p{color:#d6e0ff;margin:0}
+.sm-card h3{font-size:23px;color:#fff;margin:0}.sm-h{color:inherit;text-decoration:none}.sm-h:hover{text-decoration:underline;text-decoration-color:#ffd76a}.sm-card p{color:#d6e0ff;margin:0}
 .sm-card ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;color:#fff;font-weight:600}
 .sm-card li::before{content:"✔";color:#ffd76a;margin-right:9px}
 .sm-btns{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap}.sm-card .btn{background:#1fa855;color:#fff}.sm-card .sm-mail{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55)}.sm-card .sm-mail:hover{background:rgba(255,255,255,.12)}
@@ -811,14 +811,14 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue-2);
     <div class="sm-grid">
       <div class="sm-card">
         <div class="ico" aria-hidden="true">🧑‍💻</div>
-        <h3 data-i18n="sm1_t">Logiciels pro sur mesure</h3>
+        <h3><a class="sm-h" href="/logiciel-sur-mesure/" data-i18n="sm1_t">Logiciels pro sur mesure</a></h3>
         <p data-i18n="sm1_d">Gestion commerciale, comptabilité, cabinet médical, restaurant, école… Des applications Windows, web et mobile conçues pour votre façon de travailler.</p>
         <ul><li data-i18n="sm1_a">Analyse de vos besoins</li><li data-i18n="sm1_b">Installation et formation de votre équipe</li><li data-i18n="sm1_c">Maintenance et mises à jour</li></ul>
         <div class="sm-btns"><a class="btn" data-wa="sm1_wa" href="https://wa.me/261320236702" target="_blank" rel="noopener" data-i18n="sm_btn">💬 Devis par WhatsApp</a><button type="button" class="btn sm-mail" data-devis="logiciel" data-i18n="sm_mail">✉️ Devis par e-mail</button></div>
       </div>
       <div class="sm-card">
         <div class="ico" aria-hidden="true">🌐</div>
-        <h3 data-i18n="sm2_t">Sites web clé en main</h3>
+        <h3><a class="sm-h" href="/creation-site-web/" data-i18n="sm2_t">Sites web clé en main</a></h3>
         <p data-i18n="sm2_d">Site vitrine, boutique en ligne, réservations : nous nous occupons de tout, du nom de domaine jusqu'à la mise en ligne.</p>
         <ul><li data-i18n="sm2_a">Adapté aux téléphones</li><li data-i18n="sm2_b">Pensé pour être trouvé sur Google</li><li data-i18n="sm2_c">En français, en malgache et en anglais</li></ul>
         <div class="sm-btns"><a class="btn" data-wa="sm2_wa" href="https://wa.me/261320236702" target="_blank" rel="noopener" data-i18n="sm_btn">💬 Devis par WhatsApp</a><button type="button" class="btn sm-mail" data-devis="site" data-i18n="sm_mail">✉️ Devis par e-mail</button></div>
@@ -1012,6 +1012,10 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue-2);
           <li><a href="#services" data-i18n="nav_services">Services</a></li>
           <li><a href="#logiciels" data-i18n="nav_soft">Logiciels et Téléchargements</a></li>
           <li><a href="#apropos" data-i18n="nav_about">À propos</a></li>
+          <li><a href="/creation-site-web/">Création de site web</a></li>
+          <li><a href="/logiciel-sur-mesure/">Logiciel sur mesure</a></li>
+          <li><a href="/application-mobile/">Application mobile</a></li>
+          <li><a href="/reparation-ordinateur/">Réparation d'ordinateur</a></li>
         </ul>
       </div>
       <div>
