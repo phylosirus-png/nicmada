@@ -253,6 +253,23 @@
    }
   },
   {
+   "@type": "SoftwareApplication",
+   "name": "Lovasoa",
+   "description": "Gestion d'établissement scolaire, du préscolaire au lycée : élèves, inscriptions, classes, effectifs, certificats, courrier, réunions et archives. En malagasy, français et anglais.",
+   "applicationCategory": "EducationalApplication",
+   "operatingSystem": "Windows",
+   "url": "https://nicmada.com/#logiciels",
+   "image": "https://nicmada.com/img/lovasoa.webp",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "MGA"
+   },
+   "author": {
+    "@id": "https://nicmada.com/#entreprise"
+   }
+  },
+  {
    "@type": "MobileApplication",
    "name": "Transporteurs Diego-Suarez",
    "description": "Application mobile pour trouver et contacter les transporteurs de Diego-Suarez.",
@@ -375,9 +392,10 @@ h2{font-size:clamp(28px,3.6vw,40px);line-height:1.2;margin:8px 0 12px}
 
 /* Logiciels */
 .soft{display:flex;flex-direction:column}
-#logiciels .grid{grid-template-columns:repeat(4,1fr);gap:18px}
-@media (max-width:1100px){#logiciels .grid{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:600px){#logiciels .grid{grid-template-columns:1fr}}
+#logiciels .grid{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+#logiciels .grid>.card{flex:0 1 calc((100% - 36px)/3)}
+@media (max-width:1100px){#logiciels .grid>.card{flex-basis:calc((100% - 18px)/2)}}
+@media (max-width:600px){#logiciels .grid>.card{flex-basis:100%}}
 #logiciels .card{padding:24px}
 .soft .top{display:flex;justify-content:space-between;align-items:start;gap:10px;margin-bottom:10px}
 .badge{font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;white-space:nowrap}
@@ -909,6 +927,13 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue-2);
         <small class="dlsub" data-i18n="dl_sub">Gratuit · essai de 15 jours</small>
       </div>
       <div class="card soft">
+        <div class="top"><img class="slogo" src="/img/lovasoa.webp" alt="Logo Lovasoa" width="76" height="76" loading="lazy"><h3>Lovasoa</h3></div>
+        <div class="plat">Windows</div>
+        <p data-i18n="p_lova">Gestion d'établissement scolaire, du préscolaire au lycée : élèves, inscriptions, classes, effectifs, certificats et attestations, courrier, réunions et archives. En malagasy, français et anglais.</p>
+        <a class="btn btn-gold dlbtn" href="https://github.com/phylosirus-png/lovasoa-setup/releases/latest/download/Lovasoa-Setup.exe" rel="noopener" data-dl-name="Lovasoa" data-i18n="dl_now">⬇ Télécharger et installer maintenant</a>
+        <small class="dlsub" data-i18n="dl_sub30">Gratuit · essai de 30 jours</small>
+      </div>
+      <div class="card soft">
         <div class="top"><img class="slogo round" src="https://play-lh.googleusercontent.com/CAkyeDyvDMZFZk0XXQRybYrn07btKBbPUancsG8ZUHWkA4i3iw-tHws9iTYU3_z_Wk2HfR-xrq3fnIPSaSyynA=s112" alt="Logo Transporteurs Diego-Suarez" width="76" height="76" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><h3>Transporteurs Diego-Suarez</h3></div>
         <div class="plat">Android</div>
         <p data-i18n="p_transp">Application mobile pour trouver et contacter les transporteurs de Diego-Suarez.</p>
@@ -1142,10 +1167,11 @@ const T = {
   s7_t:"Fametrahana herinaratra amin'ny trano",s7_d:"Fametrahana herinaratra vaovao sy fanavaozana : tabilao herinaratra, fifandraisana amin'ny tany, jiro, prizy, tariby courants faibles (tambajotra, telefaonina) ary fampifanarahana amin'ny fenitra. Trano fonenana, birao, toeram-pivarotana ary hopitaly.",
   s8_t:"Fikojakojana fitaovana ara-pitsaboana",s8_d:"Fikojakojana mialoha sy fanamboarana ny fitaovana ara-pitsaboana : fitiliana, fanamboarana, fanaraha-maso ny fiarovana amin'ny herinaratra ary famerenana amin'ny asa. Toeram-pitsaboana, toeram-pitsaboana tsy miankina (clinique) ary tobim-pahasalamana.",
   sw_kicker:"Ireo rindrambaikonay",sw_title:"Rindrambaiko matihanina",
-  sw_text:"Mora ampiasaina, mifanaraka amin'ny zava-misy eto an-toerana, ary misy mpamorona azo antsoina.",dl:"Hijery bebe kokoa →",dl_now:"⬇ Ampidino sy apetraho izao",dl_sub:"Maimaim-poana · andrana 15 andro",dl_note:"Fampidinana mivantana sy maimaim-poana. Aorian'ny andrana 15 andro, angataho amin'ny WhatsApp ny kaody fampandehanana.",play:"Jereo ao amin'ny Google Play →",
+  sw_text:"Mora ampiasaina, mifanaraka amin'ny zava-misy eto an-toerana, ary misy mpamorona azo antsoina.",dl:"Hijery bebe kokoa →",dl_now:"⬇ Ampidino sy apetraho izao",dl_sub:"Maimaim-poana · andrana 15 andro",dl_sub30:"Maimaim-poana · andrana 30 andro",dl_note:"Fampidinana mivantana sy maimaim-poana. Aorian'ny andrana 15 andro, angataho amin'ny WhatsApp ny kaody fampandehanana.",play:"Jereo ao amin'ny Google Play →",
   p_phylo:"Kaonty ho an'i Madagasikara, Frantsa ary Maorisy : faktiora, vola, TVA, fananana, tahiry entana.",
   p_madmed:"Rindrambaiko manamora ny asa andavanandron'ny mpiasan'ny fahasalamana sy ny fitantanana ny toeram-pitsaboana : marary, fizahana, fotoana voatondro ary antontan-taratasy.",
   p_transp:"Rindrambaiko finday hitadiavana sy hifandraisana amin'ireo mpitatitra any Antsiranana.",
+  p_lova:"Fitantanana sekoly, manomboka amin'ny kilasy fanomanana ka hatramin'ny lycée : mpianatra, fisoratana anarana, kilasy, isan'ny mpianatra, taratasy fanamarinana, taratasy, fivoriana ary arisiva. Amin'ny teny malagasy, frantsay ary anglisy.",
   p_toak:"Fitantanana bar sy trano fisakafoanana, mora ampiasaina ho an'ny mpiasa : baiko, latabatra, kesy, tahiry, mpanjifa sy fahatokiana, famandrihana ary tatitra.",
   ab_kicker:"Momba anay",ab_title:"Traikefa eny an-tany, ho an'ny rindrambaiko",
   ab_text:"Mihoatra ny 10 taona izahay no manamboatra solosaina. Io traikefa io no nampianatra anay ny tena ilain'ny orinasa eto an-toerana, ary izany no mitarika ny famoronana ny rindrambaikonay tsirairay.",
@@ -1193,10 +1219,11 @@ const T = {
   s7_t:"Building electrical installation",s7_d:"New installations and renovation: distribution board, earthing, lighting, sockets, low-voltage cabling (network, telephone) and compliance upgrades. Homes, offices, shops and hospitals.",
   s8_t:"Biomedical maintenance",s8_d:"Preventive and corrective maintenance of biomedical equipment: diagnosis, repair, electrical safety testing and return to service. Medical practices, clinics and health centres.",
   sw_kicker:"Our software",sw_title:"Professional software",
-  sw_text:"Easy to use, adapted to local realities, and backed by a developer you can reach.",dl:"Learn more →",dl_now:"⬇ Download and install now",dl_sub:"Free · 15-day trial",dl_note:"Direct, free download. After the 15-day trial, request your activation code on WhatsApp.",play:"View on Google Play →",
+  sw_text:"Easy to use, adapted to local realities, and backed by a developer you can reach.",dl:"Learn more →",dl_now:"⬇ Download and install now",dl_sub:"Free · 15-day trial",dl_sub30:"Free · 30-day trial",dl_note:"Direct, free download. After the 15-day trial, request your activation code on WhatsApp.",play:"View on Google Play →",
   p_phylo:"Accounting for Madagascar, France and Mauritius: invoicing, cash, VAT, fixed assets, inventory.",
   p_madmed:"Software that makes day-to-day work easier for healthcare professionals and simplifies medical practice management: patients, consultations, appointments and records.",
   p_transp:"Mobile app to find and contact transport providers in Diego-Suarez.",
+  p_lova:"School management, from preschool to high school: students, enrolments, classes, headcounts, certificates, mail, meetings and archives. In Malagasy, French and English.",
   p_toak:"Bar and restaurant management, simple for staff: orders, tables, till, stock, customers and loyalty, bookings and reports.",
   ab_kicker:"About",ab_title:"Field experience, put into software",
   ab_text:"Over 10 years of repairing computers. That experience taught us what local businesses really need, and it guides the design of every piece of software we build.",
