@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Telechargeo — Téléchargeur de vidéos gratuit | N.I.C Mada</title>
+<meta name="description" content="Telechargeo : téléchargez gratuitement vos vidéos depuis YouTube, Facebook, TikTok, Instagram et plus de 1000 sites. Un logiciel professionnel N.I.C Mada.">
+<link rel="icon" href="telechargeo-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --rouge:#E10600; --rouge-fonce:#9E0B0F; --or:#D4A017; --or-clair:#F7D774;
+    --fond:#1A0E08; --fond2:#2A160C; --carte:#FFFDF7; --texte-clair:#FFF1D2; --texte-doux:#C9A979;
+    --titre:'Berlin Sans FB Demi','Poppins',sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Poppins',sans-serif;color:var(--texte-clair);
+    background:var(--fond);line-height:1.6;overflow-x:hidden;
+  }
+  a{color:inherit}
+  .wrap{max-width:960px;margin:0 auto;padding:0 16px}
+
+  /* En-tête de marque */
+  .marque{display:flex;align-items:center;gap:10px;padding:18px 0}
+  .marque .pastille{width:34px;height:34px;border-radius:8px;
+    background:linear-gradient(135deg,var(--or-clair),var(--or));
+    display:flex;align-items:center;justify-content:center;font-weight:800;color:#5A3A0A;font-size:15px}
+  .marque b{font-family:var(--titre);letter-spacing:.5px;color:var(--or-clair);font-size:18px}
+
+  /* Héros */
+  .hero{
+    text-align:center;padding:26px 0 48px;
+    background:radial-gradient(1200px 400px at 50% -80px,rgba(225,6,0,.35),transparent 70%);
+  }
+  .hero img{width:min(380px,78vw);height:auto;filter:drop-shadow(0 10px 30px rgba(0,0,0,.5))}
+  .badge{display:inline-block;margin-top:6px;background:linear-gradient(135deg,var(--or-clair),var(--or));
+    color:#5A3A0A;font-weight:700;font-size:13px;padding:5px 14px;border-radius:999px}
+  h1{font-family:var(--titre);font-size:clamp(34px,8vw,58px);line-height:1.05;margin:14px 0 6px;
+    background:linear-gradient(135deg,var(--or-clair),var(--or));-webkit-background-clip:text;
+    background-clip:text;color:transparent}
+  .tagline{color:var(--texte-doux);font-size:clamp(15px,3.6vw,19px);max-width:520px;margin:0 auto 26px}
+
+  .btn{display:inline-flex;align-items:center;gap:10px;cursor:pointer;border:none;text-decoration:none;
+    font-weight:700;font-size:18px;padding:16px 30px;border-radius:14px;
+    background:linear-gradient(135deg,#F01E14,var(--rouge-fonce));color:var(--or-clair);
+    border:2px solid var(--or);box-shadow:0 8px 24px rgba(225,6,0,.4);transition:transform .12s,box-shadow .12s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(225,6,0,.55)}
+  .sous-btn{margin-top:12px;color:var(--texte-doux);font-size:13px}
+
+  /* Sections */
+  section{padding:40px 0}
+  h2{font-family:var(--titre);color:var(--or-clair);font-size:clamp(22px,5vw,30px);
+    text-align:center;margin-bottom:28px}
+
+  .grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+  .carte{background:var(--fond2);border:1px solid rgba(212,160,23,.3);border-radius:14px;padding:20px}
+  .carte h3{color:var(--or-clair);font-size:17px;margin-bottom:6px}
+  .carte p{color:var(--texte-doux);font-size:14px}
+
+  /* Étapes */
+  .etapes{counter-reset:e}
+  .etape{display:flex;gap:16px;align-items:flex-start;background:var(--fond2);
+    border:1px solid rgba(212,160,23,.3);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+  .etape::before{counter-increment:e;content:counter(e);flex:0 0 auto;width:38px;height:38px;
+    border-radius:50%;background:linear-gradient(135deg,#F01E14,var(--rouge-fonce));color:var(--or-clair);
+    border:2px solid var(--or);display:flex;align-items:center;justify-content:center;font-weight:800}
+  .etape h3{color:var(--texte-clair);font-size:16px;margin-bottom:2px}
+  .etape p{color:var(--texte-doux);font-size:14px}
+  .note{background:rgba(212,160,23,.12);border-left:3px solid var(--or);border-radius:8px;
+    padding:12px 14px;font-size:13.5px;color:var(--texte-clair);margin-top:8px}
+
+  /* Checksum */
+  .somme{background:var(--fond2);border:1px solid rgba(212,160,23,.3);border-radius:14px;
+    padding:18px 20px;text-align:center}
+  .somme code{display:inline-block;margin-top:8px;background:#0E0804;border:1px solid rgba(212,160,23,.4);
+    color:var(--or-clair);padding:8px 12px;border-radius:8px;font-size:13px;word-break:break-all}
+
+  /* Pied */
+  footer{background:var(--fond2);border-top:2px solid var(--or);margin-top:30px;padding:34px 0}
+  .pied{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-start}
+  footer b{font-family:var(--titre);color:var(--or-clair);font-size:20px}
+  .slogan{color:var(--or);font-style:italic;margin-top:4px}
+  .contact a{display:block;color:var(--texte-doux);text-decoration:none;margin-top:8px;font-size:14px}
+  .contact a:hover{color:var(--or-clair)}
+  .copyright{text-align:center;color:var(--texte-doux);font-size:12.5px;margin-top:26px}
+</style>
+</head>
+<body>
+
+  <div class="wrap">
+    <div class="marque">
+      <span class="pastille">N</span>
+      <b>N.I.C&nbsp;Mada</b>
+    </div>
+  </div>
+
+  <!-- HÉROS -->
+  <header class="hero">
+    <div class="wrap">
+      <img src="telechargeo-logo.png" alt="Telechargeo">
+      <div><span class="badge">100&nbsp;% gratuit</span></div>
+      <h1>Telechargeo</h1>
+      <p class="tagline">Téléchargez vos vidéos en un clic, depuis YouTube, Facebook, TikTok,
+        Instagram et plus de 1000&nbsp;sites.</p>
+
+      <!-- ▼▼▼  Remplacez le lien ci-dessous par l'adresse réelle du fichier Telechargeo.exe
+                 (par exemple un lien GitHub Releases).  ▼▼▼ -->
+      <a class="btn" href="https://github.com/phylosirus-png/telechargeo-setup/releases/latest/download/Telechargeo.exe">
+        ⬇ Télécharger pour Windows
+      </a>
+      <div class="sous-btn">Windows&nbsp;10 / 11 · environ 69&nbsp;Mo · aucune inscription</div>
+    </div>
+  </header>
+
+  <!-- CE QU'IL FAIT -->
+  <section class="wrap">
+    <h2>Ce que fait Telechargeo</h2>
+    <div class="grille">
+      <div class="carte"><h3>Plus de 1000 sites</h3>
+        <p>YouTube, Facebook, TikTok, Instagram, X, Vimeo et bien d'autres.</p></div>
+      <div class="carte"><h3>Vidéo ou MP3</h3>
+        <p>Choisissez la qualité (1080p, 720p, 480p, 360p) ou l'audio seul en MP3.</p></div>
+      <div class="carte"><h3>Économe en données</h3>
+        <p>Les basses qualités permettent d'économiser votre connexion.</p></div>
+      <div class="carte"><h3>Simple et rapide</h3>
+        <p>Collez le lien, choisissez le format, cliquez. C'est tout.</p></div>
+    </div>
+  </section>
+
+  <!-- INSTALLATION -->
+  <section class="wrap">
+    <h2>Installation en 3 étapes</h2>
+    <div class="etapes">
+      <div class="etape"><div><h3>Téléchargez</h3>
+        <p>Cliquez sur le bouton « Télécharger pour Windows ».</p></div></div>
+      <div class="etape"><div><h3>Lancez le fichier</h3>
+        <p>Double-cliquez sur <b>Telechargeo.exe</b>. Rien à installer.</p>
+        <div class="note">La première fois, Windows peut afficher « Windows a protégé votre
+          ordinateur ». C'est normal pour un logiciel gratuit : cliquez sur
+          <b>Informations complémentaires</b>, puis <b>Exécuter quand même</b>.</div></div></div>
+      <div class="etape"><div><h3>C'est prêt</h3>
+        <p>Au premier lancement, Telechargeo prépare ses outils (connexion requise),
+          puis vous pouvez télécharger.</p></div></div>
+    </div>
+  </section>
+
+  <!-- SOMME DE CONTRÔLE -->
+  <section class="wrap">
+    <h2>Vérifier le fichier</h2>
+    <div class="somme">
+      <p style="color:var(--texte-doux);font-size:14px">Empreinte SHA-256 du fichier officiel —
+        elle garantit que votre téléchargement n'a pas été modifié :</p>
+      <!-- Empreinte du fichier actuel. Si vous recompilez l'exe, régénérez-la avec :
+           Get-FileHash Telechargeo.exe -Algorithm SHA256 -->
+      <code>D910BDF3AE817504D5C8FC3893D2BBEFF861685D48417A70EF252545D254E5D7</code>
+    </div>
+  </section>
+
+  <!-- PIED -->
+  <footer>
+    <div class="wrap pied">
+      <div>
+        <b>N.I.C&nbsp;Mada</b>
+        <div class="slogan">« L'expérience, juge la théorie! »</div>
+        <p style="color:var(--texte-doux);font-size:14px;margin-top:8px;max-width:320px">
+          Logiciels professionnels, réparation et formation en informatique.</p>
+      </div>
+      <div class="contact">
+        <a href="https://wa.me/261320236702">WhatsApp : 032 02 367 02</a>
+        <a href="mailto:contact@nicmada.com">contact@nicmada.com</a>
+        <a href="https://facebook.com/nicmada.mg" target="_blank" rel="noopener">Facebook : N.I.C Mada</a>
+        <a href="https://nicmada.com">nicmada.com</a>
+      </div>
+    </div>
+    <div class="copyright">Telechargeo est gratuit. Téléchargez uniquement des contenus que vous avez
+      le droit d'enregistrer. · © N.I.C&nbsp;Mada</div>
+  </footer>
+
+</body>
+</html>
