@@ -5,7 +5,13 @@
   var API = "https://pisjdbpfsxidagjnfxxm.supabase.co/rest/v1/";
   var H = { apikey: "sb_publishable_EaXO2yUXd88X2sjI7MaTEg_IWaOnEml" };
   var DATA = { logiciels: null, annonce: null };
-  var CLES = { "phylocompta": "p_phylo", "madmed": "p_madmed", "toakantely": "p_toak", "transporteurs diego-suarez": "p_transp" };
+  var CLES = { "phylocompta": "p_phylo", "madmed": "p_madmed", "toakantely": "p_toak", "transporteurs diego-suarez": "p_transp", "lovasoa": "p_lova" };
+  /* Durée d'essai propre à chaque logiciel (colonne essai_jours) ; vide = texte dl_sub par défaut. */
+  var ESSAI = { fr: "Gratuit · essai de {n} jours", mg: "Maimaim-poana · andrana {n} andro", en: "Free · {n}-day trial" };
+  function sousTitre(s) {
+    var n = parseInt(s.essai_jours, 10);
+    return n > 0 ? (ESSAI[lg()] || ESSAI.fr).replace("{n}", n) : tr("dl_sub");
+  }
 
   function get(path) {
     var c = new AbortController(); setTimeout(function () { c.abort(); }, 8000);
@@ -30,7 +36,7 @@
         "<h3>" + e(s.nom) + '</h3></div><div class="plat">' + e(s.plateforme || "Windows") + "</div><p>" + e(desc) + "</p>";
       if (url(s.lien_externe)) {
         h += '<a class="btn btn-gold dlbtn" href="' + url(s.lien_externe) + '" rel="noopener">' + e(tr("dl_now")) + "</a>" +
-             '<small class="dlsub">' + e(tr("dl_sub")) + "</small>";
+             '<small class="dlsub">' + e(sousTitre(s)) + "</small>";
       }
       if (url(s.lien_play)) h += '<a class="more" href="' + url(s.lien_play) + '" target="_blank" rel="noopener">' + e(tr("play")) + "</a>";
       if (url(s.lien_info)) h += '<a class="more" href="' + url(s.lien_info) + '" target="_blank" rel="noopener">' + e(tr("dl")) + "</a>";
@@ -86,7 +92,7 @@
     renderBoutique(lg());
   });
 
-  get("logiciels?select=nom,description,description_mg,description_en,plateforme,lien_externe,logo_url,lien_info,lien_play&actif=eq.true&order=ordre.asc,id.asc")
+  get("logiciels?select=nom,description,description_mg,description_en,plateforme,lien_externe,logo_url,lien_info,lien_play,essai_jours&actif=eq.true&order=ordre.asc,id.asc")
     .then(function (rows) { DATA.logiciels = rows; renderLogiciels(); }).catch(function () {});
 
   get("site_annonces?select=id,texte_fr,texte_mg,texte_en,lien,style&order=id.desc&limit=1")
