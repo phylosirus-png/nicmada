@@ -8,8 +8,10 @@
   var CLES = { "phylocompta": "p_phylo", "madmed": "p_madmed", "toakantely": "p_toak", "transporteurs diego-suarez": "p_transp", "lovasoa": "p_lova" };
   /* Durée d'essai propre à chaque logiciel (colonne essai_jours) ; vide = texte dl_sub par défaut. */
   var ESSAI = { fr: "Gratuit · essai de {n} jours", mg: "Maimaim-poana · andrana {n} andro", en: "Free · {n}-day trial" };
+  var GRATUIT = { fr: "100 % gratuit · sans inscription", mg: "Maimaim-poana tanteraka · tsy misy fisoratana", en: "100% free · no sign-up" };
   function sousTitre(s) {
     var n = parseInt(s.essai_jours, 10);
+    if (n === 0) return (GRATUIT[lg()] || GRATUIT.fr);
     return n > 0 ? (ESSAI[lg()] || ESSAI.fr).replace("{n}", n) : tr("dl_sub");
   }
 
