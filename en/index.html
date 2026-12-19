@@ -641,7 +641,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue-2);
 #sur-mesure{background:radial-gradient(700px 360px at 90% 0,rgba(232,176,42,.22),transparent 60%),linear-gradient(160deg,#0a1d58,#16389c 60%,#1f47b8);color:#fff}
 #sur-mesure .kicker{color:#ffd76a;background:rgba(255,255,255,.08);border-color:rgba(255,215,106,.35)}
 #sur-mesure h2{color:#fff}#sur-mesure .head p{color:#d6e0ff}
-#sur-mesure{padding-top:20px}@media (max-width:820px){#sur-mesure{padding-top:22px}}
+#boutique{padding-top:20px}@media (max-width:820px){#boutique{padding-top:22px}}
 .sm-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 @media (max-width:820px){.sm-grid{grid-template-columns:1fr}}
 .sm-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:30px 28px;display:flex;flex-direction:column;gap:14px;backdrop-filter:blur(4px)}
@@ -820,6 +820,28 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue-2);
   </div>
 </section>
 
+<section id="boutique">
+  <div class="wrap">
+    <div class="head">
+      <div class="kicker" data-i18n="sh_kicker">Boutique informatique</div>
+      <h2 data-i18n="sh_title">Ordinateurs et matériel, testés par un technicien</h2>
+      <p data-i18n="sh_text">Neuf ou reconditionné, chaque appareil est vérifié avant la vente. Dites-nous ce que vous cherchez, nous trouvons le bon modèle pour votre budget.</p>
+    </div>
+    <div class="cats" id="cats"></div>
+    <div id="produits-bloc"><h3 class="sub" data-i18n="sh_now">Disponibles en ce moment</h3>
+    <div class="grid" id="produits"></div></div>
+    <p class="shop-ask" data-i18n="sh_ask">Cliquez sur une catégorie pour nous dire ce que vous cherchez sur WhatsApp : nous vous proposons les modèles disponibles et leurs prix.</p>
+    <div class="trust">
+      <div><b>🛠️</b><span data-i18n="tr1">Service après-vente dans notre atelier</span></div>
+      <div><b>🔍</b><span data-i18n="tr2">Testé et nettoyé par un technicien</span></div>
+      <div><b>⚙️</b><span data-i18n="tr3">Windows et logiciels installés</span></div>
+      <div><b>🤝</b><span data-i18n="tr4">Conseil adapté à votre budget</span></div>
+    </div>
+    <div class="mk"><div><b data-i18n="mk_t">🏪 Boutiques des vendeurs vérifiés</b><span data-i18n="mk_s">Du matériel informatique et technique proposé par des vendeurs dont N.I.C Mada a vérifié l'identité. Vous vendez aussi ? Ouvrez votre boutique.</span></div>
+      <div class="mk-b"><a class="btn btn-gold" href="/boutiques.html" data-i18n="mk_b1">Voir les boutiques</a><a class="btn mk-l" href="/compte.html#boutique" data-i18n="mk_b2">Ouvrir ma boutique</a></div></div>
+  </div>
+</section>
+
 <section id="sur-mesure">
   <div class="wrap">
     <div class="head">
@@ -844,28 +866,6 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue-2);
       </div>
     </div>
     <p class="sm-mailto"><span data-i18n="sm_or">Ou écrivez-nous directement :</span> <button type="button" class="sm-link" data-devis="autre">contact@nicmada.com</button></p>
-  </div>
-</section>
-
-<section id="boutique">
-  <div class="wrap">
-    <div class="head">
-      <div class="kicker" data-i18n="sh_kicker">Boutique informatique</div>
-      <h2 data-i18n="sh_title">Ordinateurs et matériel, testés par un technicien</h2>
-      <p data-i18n="sh_text">Neuf ou reconditionné, chaque appareil est vérifié avant la vente. Dites-nous ce que vous cherchez, nous trouvons le bon modèle pour votre budget.</p>
-    </div>
-    <div class="cats" id="cats"></div>
-    <div id="produits-bloc"><h3 class="sub" data-i18n="sh_now">Disponibles en ce moment</h3>
-    <div class="grid" id="produits"></div></div>
-    <p class="shop-ask" data-i18n="sh_ask">Cliquez sur une catégorie pour nous dire ce que vous cherchez sur WhatsApp : nous vous proposons les modèles disponibles et leurs prix.</p>
-    <div class="trust">
-      <div><b>🛠️</b><span data-i18n="tr1">Service après-vente dans notre atelier</span></div>
-      <div><b>🔍</b><span data-i18n="tr2">Testé et nettoyé par un technicien</span></div>
-      <div><b>⚙️</b><span data-i18n="tr3">Windows et logiciels installés</span></div>
-      <div><b>🤝</b><span data-i18n="tr4">Conseil adapté à votre budget</span></div>
-    </div>
-    <div class="mk"><div><b data-i18n="mk_t">🏪 Boutiques des vendeurs vérifiés</b><span data-i18n="mk_s">Du matériel informatique et technique proposé par des vendeurs dont N.I.C Mada a vérifié l'identité. Vous vendez aussi ? Ouvrez votre boutique.</span></div>
-      <div class="mk-b"><a class="btn btn-gold" href="/boutiques.html" data-i18n="mk_b1">Voir les boutiques</a><a class="btn mk-l" href="/compte.html#boutique" data-i18n="mk_b2">Ouvrir ma boutique</a></div></div>
   </div>
 </section>
 
