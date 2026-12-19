@@ -666,6 +666,15 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue-2);
 #devis-f .dv-send:disabled{opacity:.6;cursor:wait}
 .dv-msg{border-radius:11px;padding:11px 13px;font-size:14.5px;font-weight:600}.dv-msg.ok{background:#e7f8ee;color:#136c3a}.dv-msg.err{background:#fdecec;color:#a21b1b}
 .dv-hp{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}.sm-ref{margin-top:10px;color:#c8d4ff;font-size:15px;text-align:center}.sm-ref b{color:#ffd76a}
+
+/* Menu du haut en boutons */
+.nav.wrap{max-width:1320px}
+.menu{gap:8px}
+.menu a{display:inline-flex;align-items:center;padding:8px 15px;border-radius:999px;background:#f2f5fd;border:1px solid #dfe6f5;color:var(--ink);font-weight:700;line-height:1.1;transition:background .2s,color .2s,box-shadow .2s,transform .2s}
+.menu a:hover{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 6px 14px rgba(15,42,120,.22);transform:translateY(-1px)}
+@media (max-width:1320px){.menu{gap:5px}.menu a{padding:6px 11px;font-size:14px}}
+@media (min-width:881px) and (max-width:1180px){.menu{gap:4px}.menu a{padding:5px 8px;font-size:13px}}
+@media (max-width:880px){.menu{gap:10px}.menu a{display:flex;justify-content:center;padding:12px 16px;font-size:16px}.menu a:hover{transform:none}}
 </style>
 </head>
 <body>
